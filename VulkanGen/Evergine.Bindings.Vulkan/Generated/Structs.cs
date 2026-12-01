@@ -14937,6 +14937,14 @@ namespace Evergine.Bindings.Vulkan
 	}
 
 	[StructLayout(LayoutKind.Sequential)]
+	public unsafe partial struct VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT
+	{
+		public VkStructureType sType;
+		public void* pNext;
+		public VkBool32 vertexAddressBindingUnrestricted;
+	}
+
+	[StructLayout(LayoutKind.Sequential)]
 	public unsafe partial struct VkConditionalRenderingBeginInfo2EXT
 	{
 		public VkStructureType sType;
@@ -15162,6 +15170,14 @@ namespace Evergine.Bindings.Vulkan
 		public void* pNext;
 		public VkDataGraphOpticalFlowExecuteFlagsARM flags;
 		public uint meanFlowL1NormHint;
+	}
+
+	[StructLayout(LayoutKind.Sequential)]
+	public unsafe partial struct VkPhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX
+	{
+		public VkStructureType sType;
+		public void* pNext;
+		public VkBool32 multiLevelAccelerationStructure;
 	}
 
 	[StructLayout(LayoutKind.Sequential)]

@@ -993,6 +993,8 @@ namespace Evergine.Bindings.Vulkan
 		public const string VK_EXT_SHADER_UNIFORM_BUFFER_UNSIZED_ARRAY_EXTENSION_NAME = "VK_EXT_shader_uniform_buffer_unsized_array";
 		public const uint VK_NV_COMPUTE_OCCUPANCY_PRIORITY_SPEC_VERSION = 1;
 		public const string VK_NV_COMPUTE_OCCUPANCY_PRIORITY_EXTENSION_NAME = "VK_NV_compute_occupancy_priority";
+		public const uint VK_AMDX_MULTI_LEVEL_ACCELERATION_STRUCTURE_SPEC_VERSION = 1;
+		public const string VK_AMDX_MULTI_LEVEL_ACCELERATION_STRUCTURE_EXTENSION_NAME = "VK_AMDX_multi_level_acceleration_structure";
 		public const uint VK_KHR_PIPELINE_LIBRARY_GROUP_HANDLES_SPEC_VERSION = 1;
 		public const string VK_KHR_PIPELINE_LIBRARY_GROUP_HANDLES_EXTENSION_NAME = "VK_KHR_pipeline_library_group_handles";
 		public const uint VK_KHR_MAINTENANCE_11_SPEC_VERSION = 1;
@@ -1003,6 +1005,8 @@ namespace Evergine.Bindings.Vulkan
 		public const string VK_EXT_SHADER_SUBGROUP_PARTITIONED_EXTENSION_NAME = "VK_EXT_shader_subgroup_partitioned";
 		public const uint VK_SEC_UBM_SURFACE_SPEC_VERSION = 1;
 		public const string VK_SEC_UBM_SURFACE_EXTENSION_NAME = "VK_SEC_ubm_surface";
+		public const uint VK_NV_INTERNAL_HANDLE_SPEC_VERSION = 1;
+		public const string VK_NV_INTERNAL_HANDLE_EXTENSION_NAME = "VK_NV_internal_handle";
 		public const uint VK_KHR_EXTENDED_FLAGS_SPEC_VERSION = 1;
 		public const string VK_KHR_EXTENDED_FLAGS_EXTENSION_NAME = "VK_KHR_extended_flags";
 		public const uint VK_ARM_COOPERATIVE_MATRIX_LAYOUTS_SPEC_VERSION = 1;
@@ -1017,6 +1021,8 @@ namespace Evergine.Bindings.Vulkan
 		public const string VK_ARM_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_EXTENSION_NAME = "VK_ARM_data_graph_neural_accelerator_statistics";
 		public const uint VK_EXT_PRIMITIVE_RESTART_INDEX_SPEC_VERSION = 1;
 		public const string VK_EXT_PRIMITIVE_RESTART_INDEX_EXTENSION_NAME = "VK_EXT_primitive_restart_index";
+		public const uint VK_EXT_VERTEX_ADDRESS_BINDING_UNRESTRICTED_SPEC_VERSION = 1;
+		public const string VK_EXT_VERTEX_ADDRESS_BINDING_UNRESTRICTED_EXTENSION_NAME = "VK_EXT_vertex_address_binding_unrestricted";
 		public const uint VK_KHR_MAINTENANCE_12_SPEC_VERSION = 1;
 		public const string VK_KHR_MAINTENANCE_12_EXTENSION_NAME = "VK_KHR_maintenance12";
 		public const uint VK_EXT_IMAGE_TILING_CONTROL_SPEC_VERSION = 1;

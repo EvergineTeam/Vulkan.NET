@@ -4518,6 +4518,30 @@ namespace Evergine.Bindings.Vulkan
 			=> vkGetPhysicalDeviceUbmPresentationSupportSEC_ptr(physicalDevice, queueFamilyIndex, device);
 
 		[UnmanagedFunctionPointer(CallConv)]
+		private delegate void vkGetPhysicalDeviceInternalHandleNVDelegate(VkPhysicalDevice physicalDevice, IntPtr pHandle);
+		private static vkGetPhysicalDeviceInternalHandleNVDelegate vkGetPhysicalDeviceInternalHandleNV_ptr;
+		public static void vkGetPhysicalDeviceInternalHandleNV(VkPhysicalDevice physicalDevice, IntPtr pHandle)
+			=> vkGetPhysicalDeviceInternalHandleNV_ptr(physicalDevice, pHandle);
+
+		[UnmanagedFunctionPointer(CallConv)]
+		private delegate void vkGetDeviceInternalHandleNVDelegate(VkDevice device, IntPtr pHandle);
+		private static vkGetDeviceInternalHandleNVDelegate vkGetDeviceInternalHandleNV_ptr;
+		public static void vkGetDeviceInternalHandleNV(VkDevice device, IntPtr pHandle)
+			=> vkGetDeviceInternalHandleNV_ptr(device, pHandle);
+
+		[UnmanagedFunctionPointer(CallConv)]
+		private delegate void vkGetQueueInternalHandleNVDelegate(VkQueue queue, IntPtr pHandle);
+		private static vkGetQueueInternalHandleNVDelegate vkGetQueueInternalHandleNV_ptr;
+		public static void vkGetQueueInternalHandleNV(VkQueue queue, IntPtr pHandle)
+			=> vkGetQueueInternalHandleNV_ptr(queue, pHandle);
+
+		[UnmanagedFunctionPointer(CallConv)]
+		private delegate void vkGetCommandBufferInternalHandleNVDelegate(VkCommandBuffer commandBuffer, IntPtr pHandle);
+		private static vkGetCommandBufferInternalHandleNVDelegate vkGetCommandBufferInternalHandleNV_ptr;
+		public static void vkGetCommandBufferInternalHandleNV(VkCommandBuffer commandBuffer, IntPtr pHandle)
+			=> vkGetCommandBufferInternalHandleNV_ptr(commandBuffer, pHandle);
+
+		[UnmanagedFunctionPointer(CallConv)]
 		private delegate void vkCmdSetPrimitiveRestartIndexEXTDelegate(VkCommandBuffer commandBuffer, uint primitiveRestartIndex);
 		private static vkCmdSetPrimitiveRestartIndexEXTDelegate vkCmdSetPrimitiveRestartIndexEXT_ptr;
 		public static void vkCmdSetPrimitiveRestartIndexEXT(VkCommandBuffer commandBuffer, uint primitiveRestartIndex)
@@ -5912,6 +5936,10 @@ namespace Evergine.Bindings.Vulkan
 			NativeLib.LoadFunction("vkGetPhysicalDeviceCooperativeMatrixProperties2EXT",  out vkGetPhysicalDeviceCooperativeMatrixProperties2EXT_ptr);
 			NativeLib.LoadFunction("vkCreateUbmSurfaceSEC",  out vkCreateUbmSurfaceSEC_ptr);
 			NativeLib.LoadFunction("vkGetPhysicalDeviceUbmPresentationSupportSEC",  out vkGetPhysicalDeviceUbmPresentationSupportSEC_ptr);
+			NativeLib.LoadFunction("vkGetPhysicalDeviceInternalHandleNV",  out vkGetPhysicalDeviceInternalHandleNV_ptr);
+			NativeLib.LoadFunction("vkGetDeviceInternalHandleNV",  out vkGetDeviceInternalHandleNV_ptr);
+			NativeLib.LoadFunction("vkGetQueueInternalHandleNV",  out vkGetQueueInternalHandleNV_ptr);
+			NativeLib.LoadFunction("vkGetCommandBufferInternalHandleNV",  out vkGetCommandBufferInternalHandleNV_ptr);
 			NativeLib.LoadFunction("vkCmdSetPrimitiveRestartIndexEXT",  out vkCmdSetPrimitiveRestartIndexEXT_ptr);
 			NativeLib.LoadFunction("vkCmdDrawIndirectCountAMD",  out vkCmdDrawIndirectCountAMD_ptr);
 			NativeLib.LoadFunction("vkCmdDrawIndexedIndirectCountAMD",  out vkCmdDrawIndexedIndirectCountAMD_ptr);
