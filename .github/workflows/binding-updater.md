@@ -81,7 +81,7 @@ safe-outputs:
   noop:
     report-as-issue: false
 source: EvergineTeam/Evergine.Bindings@v1
-source-sha: "2c8febdcf71011700e68cdef6bd19ee8895ff2c0"
+source-sha: "77234ab795a04dc8cb10f2da9ea6435fc6ee233b"
 ---
 
 # Binding Updater
