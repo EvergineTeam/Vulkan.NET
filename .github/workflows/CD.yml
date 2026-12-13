@@ -31,8 +31,8 @@ jobs:
       generator-project: "VulkanGen/VulkanGen/VulkanGen.csproj"  # Path to your generator .csproj
       generator-name: "Vulkan"                # Name of your generator executable
       binding-project: "VulkanGen/Evergine.Bindings.Vulkan/Evergine.Bindings.Vulkan.csproj" # Path to your binding .csproj
-      target-framework: "net10.0"                  # Target framework for generator/binding
-      dotnet-version: "10.x"                       # .NET SDK version
+      target-framework: "net11.0"                  # Target framework for generator/binding
+      dotnet-version: "11.x"                       # .NET SDK version
       nuget-version: "6.x"                         # NuGet CLI version
       runtime-identifier: ""                       # Runtime identifier (win-x64, linux-x64, etc.)
       build-configuration: "Release"               # Build configuration (Release, Debug, etc.)
