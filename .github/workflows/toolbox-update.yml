@@ -20,7 +20,7 @@ on:
 
 jobs:
   update:
-    uses: EvergineTeam/Evergine.Bindings/.github/workflows/toolbox-updater.yml@v1
+    uses: EvergineTeam/Evergine.Bindings/.github/workflows/toolbox-updater.yml@main
     with:
       app-client-id: ${{ vars.APP_CLIENT_ID }}
     secrets:
