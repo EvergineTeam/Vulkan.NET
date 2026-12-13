@@ -326,8 +326,6 @@ namespace Evergine.Bindings.Vulkan
 		public const string VK_EXT_DESCRIPTOR_INDEXING_EXTENSION_NAME = "VK_EXT_descriptor_indexing";
 		public const uint VK_EXT_SHADER_VIEWPORT_INDEX_LAYER_SPEC_VERSION = 1;
 		public const string VK_EXT_SHADER_VIEWPORT_INDEX_LAYER_EXTENSION_NAME = "VK_EXT_shader_viewport_index_layer";
-		public const uint VK_KHR_PORTABILITY_SUBSET_SPEC_VERSION = 1;
-		public const string VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME = "VK_KHR_portability_subset";
 		public const uint VK_NV_SHADING_RATE_IMAGE_SPEC_VERSION = 3;
 		public const string VK_NV_SHADING_RATE_IMAGE_EXTENSION_NAME = "VK_NV_shading_rate_image";
 		public const uint VK_NV_RAY_TRACING_SPEC_VERSION = 3;
@@ -739,6 +737,8 @@ namespace Evergine.Bindings.Vulkan
 		public const string VK_NV_RAY_TRACING_LINEAR_SWEPT_SPHERES_EXTENSION_NAME = "VK_NV_ray_tracing_linear_swept_spheres";
 		public const uint VK_NV_LINEAR_COLOR_ATTACHMENT_SPEC_VERSION = 1;
 		public const string VK_NV_LINEAR_COLOR_ATTACHMENT_EXTENSION_NAME = "VK_NV_linear_color_attachment";
+		public const uint VK_NV_APPLICATION_DRIVER_STATE_SPEC_VERSION = 1;
+		public const string VK_NV_APPLICATION_DRIVER_STATE_EXTENSION_NAME = "VK_NV_application_driver_state";
 		public const uint VK_GOOGLE_SURFACELESS_QUERY_SPEC_VERSION = 2;
 		public const string VK_GOOGLE_SURFACELESS_QUERY_EXTENSION_NAME = "VK_GOOGLE_surfaceless_query";
 		public const uint VK_KHR_SHADER_MAXIMAL_RECONVERGENCE_SPEC_VERSION = 1;
@@ -1019,6 +1019,8 @@ namespace Evergine.Bindings.Vulkan
 		public const string VK_SEC_THROTTLE_HINT_EXTENSION_NAME = "VK_SEC_throttle_hint";
 		public const uint VK_ARM_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_SPEC_VERSION = 1;
 		public const string VK_ARM_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_EXTENSION_NAME = "VK_ARM_data_graph_neural_accelerator_statistics";
+		public const uint VK_EXT_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_SPEC_VERSION = 1;
+		public const string VK_EXT_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_EXTENSION_NAME = "VK_EXT_external_semaphore_drm_syncobj";
 		public const uint VK_EXT_PRIMITIVE_RESTART_INDEX_SPEC_VERSION = 1;
 		public const string VK_EXT_PRIMITIVE_RESTART_INDEX_EXTENSION_NAME = "VK_EXT_primitive_restart_index";
 		public const uint VK_EXT_VERTEX_ADDRESS_BINDING_UNRESTRICTED_SPEC_VERSION = 1;
@@ -1029,12 +1031,22 @@ namespace Evergine.Bindings.Vulkan
 		public const string VK_EXT_IMAGE_TILING_CONTROL_EXTENSION_NAME = "VK_EXT_image_tiling_control";
 		public const uint VK_NV_COOPERATIVE_MATRIX_DECODE_VECTOR_SPEC_VERSION = 1;
 		public const string VK_NV_COOPERATIVE_MATRIX_DECODE_VECTOR_EXTENSION_NAME = "VK_NV_cooperative_matrix_decode_vector";
+		public const uint VK_EXT_COOPERATIVE_VECTOR_SPEC_VERSION = 1;
+		public const string VK_EXT_COOPERATIVE_VECTOR_EXTENSION_NAME = "VK_EXT_cooperative_vector";
+		public const uint VK_EXT_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_SPEC_VERSION = 1;
+		public const string VK_EXT_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_EXTENSION_NAME = "VK_EXT_shader_early_and_late_fragment_tests";
 		public const uint VK_NV_PRIVATE_DATA_BASE_HANDLE_SPEC_VERSION = 1;
 		public const string VK_NV_PRIVATE_DATA_BASE_HANDLE_EXTENSION_NAME = "VK_NV_private_data_base_handle";
 		public const uint VK_INTEL_DEVICE_INFO_SPEC_VERSION = 1;
 		public const string VK_INTEL_DEVICE_INFO_EXTENSION_NAME = "VK_INTEL_device_info";
 		public const uint VK_VALVE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_SPEC_VERSION = 1;
 		public const string VK_VALVE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_EXTENSION_NAME = "VK_VALVE_buffer_device_address_allocation_alignment";
+		public const uint VK_NV_YCBCR_IMAGE_MIPMAPS_SPEC_VERSION = 1;
+		public const string VK_NV_YCBCR_IMAGE_MIPMAPS_EXTENSION_NAME = "VK_NV_ycbcr_image_mipmaps";
+		public const uint VK_NV_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SPEC_VERSION = 1;
+		public const string VK_NV_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_EXTENSION_NAME = "VK_NV_video_encode_downsampled_pictures";
+		public const uint VK_NV_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_SPEC_VERSION = 1;
+		public const string VK_NV_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_EXTENSION_NAME = "VK_NV_video_encode_rate_limited_quantization_map";
 		public const uint VK_GOOGLE_HDR_SMPTE_ST_209450_METADATA_SPEC_VERSION = 1;
 		public const string VK_GOOGLE_HDR_SMPTE_ST_209450_METADATA_EXTENSION_NAME = "VK_GOOGLE_hdr_smpte_st_209450_metadata";
 	}

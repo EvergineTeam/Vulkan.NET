@@ -3714,6 +3714,18 @@ namespace Evergine.Bindings.Vulkan
 			=> vkGetPipelineIndirectDeviceAddressNV_ptr(device, pInfo);
 
 		[UnmanagedFunctionPointer(CallConv)]
+		private delegate VkResult vkGetApplicationDriverStateDataNVDelegate(VkPhysicalDevice physicalDevice, UIntPtr* pDataSize, void* pData);
+		private static vkGetApplicationDriverStateDataNVDelegate vkGetApplicationDriverStateDataNV_ptr;
+		public static VkResult vkGetApplicationDriverStateDataNV(VkPhysicalDevice physicalDevice, UIntPtr* pDataSize, void* pData)
+			=> vkGetApplicationDriverStateDataNV_ptr(physicalDevice, pDataSize, pData);
+
+		[UnmanagedFunctionPointer(CallConv)]
+		private delegate VkResult vkRestoreApplicationDriverStateNVDelegate(VkPhysicalDevice physicalDevice, VkApplicationDriverStateRestoreInfoNV* pRestoreInfo);
+		private static vkRestoreApplicationDriverStateNVDelegate vkRestoreApplicationDriverStateNV_ptr;
+		public static VkResult vkRestoreApplicationDriverStateNV(VkPhysicalDevice physicalDevice, VkApplicationDriverStateRestoreInfoNV* pRestoreInfo)
+			=> vkRestoreApplicationDriverStateNV_ptr(physicalDevice, pRestoreInfo);
+
+		[UnmanagedFunctionPointer(CallConv)]
 		private delegate VkResult vkGetNativeBufferPropertiesOHOSDelegate(VkDevice device, IntPtr buffer, VkNativeBufferPropertiesOHOS* pProperties);
 		private static vkGetNativeBufferPropertiesOHOSDelegate vkGetNativeBufferPropertiesOHOS_ptr;
 		public static VkResult vkGetNativeBufferPropertiesOHOS(VkDevice device, IntPtr buffer, VkNativeBufferPropertiesOHOS* pProperties)
@@ -4116,22 +4128,22 @@ namespace Evergine.Bindings.Vulkan
 			=> vkDestroySemaphoreSciSyncPoolNV_ptr(device, semaphorePool, pAllocator);
 
 		[UnmanagedFunctionPointer(CallConv)]
-		private delegate VkResult vkGetPhysicalDeviceCooperativeVectorPropertiesNVDelegate(VkPhysicalDevice physicalDevice, uint* pPropertyCount, VkCooperativeVectorPropertiesNV* pProperties);
-		private static vkGetPhysicalDeviceCooperativeVectorPropertiesNVDelegate vkGetPhysicalDeviceCooperativeVectorPropertiesNV_ptr;
-		public static VkResult vkGetPhysicalDeviceCooperativeVectorPropertiesNV(VkPhysicalDevice physicalDevice, uint* pPropertyCount, VkCooperativeVectorPropertiesNV* pProperties)
-			=> vkGetPhysicalDeviceCooperativeVectorPropertiesNV_ptr(physicalDevice, pPropertyCount, pProperties);
+		private delegate VkResult vkGetPhysicalDeviceCooperativeVectorPropertiesEXTDelegate(VkPhysicalDevice physicalDevice, uint* pPropertyCount, VkCooperativeVectorPropertiesEXT* pProperties);
+		private static vkGetPhysicalDeviceCooperativeVectorPropertiesEXTDelegate vkGetPhysicalDeviceCooperativeVectorPropertiesEXT_ptr;
+		public static VkResult vkGetPhysicalDeviceCooperativeVectorPropertiesEXT(VkPhysicalDevice physicalDevice, uint* pPropertyCount, VkCooperativeVectorPropertiesEXT* pProperties)
+			=> vkGetPhysicalDeviceCooperativeVectorPropertiesEXT_ptr(physicalDevice, pPropertyCount, pProperties);
 
 		[UnmanagedFunctionPointer(CallConv)]
-		private delegate VkResult vkConvertCooperativeVectorMatrixNVDelegate(VkDevice device, VkConvertCooperativeVectorMatrixInfoNV* pInfo);
-		private static vkConvertCooperativeVectorMatrixNVDelegate vkConvertCooperativeVectorMatrixNV_ptr;
-		public static VkResult vkConvertCooperativeVectorMatrixNV(VkDevice device, VkConvertCooperativeVectorMatrixInfoNV* pInfo)
-			=> vkConvertCooperativeVectorMatrixNV_ptr(device, pInfo);
+		private delegate VkResult vkConvertCooperativeVectorMatrixEXTDelegate(VkDevice device, VkConvertCooperativeVectorMatrixInfoEXT* pInfo);
+		private static vkConvertCooperativeVectorMatrixEXTDelegate vkConvertCooperativeVectorMatrixEXT_ptr;
+		public static VkResult vkConvertCooperativeVectorMatrixEXT(VkDevice device, VkConvertCooperativeVectorMatrixInfoEXT* pInfo)
+			=> vkConvertCooperativeVectorMatrixEXT_ptr(device, pInfo);
 
 		[UnmanagedFunctionPointer(CallConv)]
-		private delegate void vkCmdConvertCooperativeVectorMatrixNVDelegate(VkCommandBuffer commandBuffer, uint infoCount, VkConvertCooperativeVectorMatrixInfoNV* pInfos);
-		private static vkCmdConvertCooperativeVectorMatrixNVDelegate vkCmdConvertCooperativeVectorMatrixNV_ptr;
-		public static void vkCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint infoCount, VkConvertCooperativeVectorMatrixInfoNV* pInfos)
-			=> vkCmdConvertCooperativeVectorMatrixNV_ptr(commandBuffer, infoCount, pInfos);
+		private delegate void vkCmdConvertCooperativeVectorMatrixEXTDelegate(VkCommandBuffer commandBuffer, uint infoCount, VkConvertCooperativeVectorMatrixInfoEXT* pInfos);
+		private static vkCmdConvertCooperativeVectorMatrixEXTDelegate vkCmdConvertCooperativeVectorMatrixEXT_ptr;
+		public static void vkCmdConvertCooperativeVectorMatrixEXT(VkCommandBuffer commandBuffer, uint infoCount, VkConvertCooperativeVectorMatrixInfoEXT* pInfos)
+			=> vkCmdConvertCooperativeVectorMatrixEXT_ptr(commandBuffer, infoCount, pInfos);
 
 		[UnmanagedFunctionPointer(CallConv)]
 		private delegate VkResult vkSetLatencySleepModeNVDelegate(VkDevice device, VkSwapchainKHR swapchain, VkLatencySleepModeInfoNV* pSleepModeInfo);
@@ -5142,6 +5154,24 @@ namespace Evergine.Bindings.Vulkan
 			=> vkGetImageSubresourceLayout2KHR_ptr(device, image, pSubresource, pLayout);
 
 		[UnmanagedFunctionPointer(CallConv)]
+		private delegate VkResult vkGetPhysicalDeviceCooperativeVectorPropertiesNVDelegate(VkPhysicalDevice physicalDevice, uint* pPropertyCount, VkCooperativeVectorPropertiesEXT* pProperties);
+		private static vkGetPhysicalDeviceCooperativeVectorPropertiesNVDelegate vkGetPhysicalDeviceCooperativeVectorPropertiesNV_ptr;
+		public static VkResult vkGetPhysicalDeviceCooperativeVectorPropertiesNV(VkPhysicalDevice physicalDevice, uint* pPropertyCount, VkCooperativeVectorPropertiesEXT* pProperties)
+			=> vkGetPhysicalDeviceCooperativeVectorPropertiesNV_ptr(physicalDevice, pPropertyCount, pProperties);
+
+		[UnmanagedFunctionPointer(CallConv)]
+		private delegate VkResult vkConvertCooperativeVectorMatrixNVDelegate(VkDevice device, VkConvertCooperativeVectorMatrixInfoEXT* pInfo);
+		private static vkConvertCooperativeVectorMatrixNVDelegate vkConvertCooperativeVectorMatrixNV_ptr;
+		public static VkResult vkConvertCooperativeVectorMatrixNV(VkDevice device, VkConvertCooperativeVectorMatrixInfoEXT* pInfo)
+			=> vkConvertCooperativeVectorMatrixNV_ptr(device, pInfo);
+
+		[UnmanagedFunctionPointer(CallConv)]
+		private delegate void vkCmdConvertCooperativeVectorMatrixNVDelegate(VkCommandBuffer commandBuffer, uint infoCount, VkConvertCooperativeVectorMatrixInfoEXT* pInfos);
+		private static vkCmdConvertCooperativeVectorMatrixNVDelegate vkCmdConvertCooperativeVectorMatrixNV_ptr;
+		public static void vkCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint infoCount, VkConvertCooperativeVectorMatrixInfoEXT* pInfos)
+			=> vkCmdConvertCooperativeVectorMatrixNV_ptr(commandBuffer, infoCount, pInfos);
+
+		[UnmanagedFunctionPointer(CallConv)]
 		private delegate void vkCmdSetLineStippleKHRDelegate(VkCommandBuffer commandBuffer, uint lineStippleFactor, ushort lineStipplePattern);
 		private static vkCmdSetLineStippleKHRDelegate vkCmdSetLineStippleKHR_ptr;
 		public static void vkCmdSetLineStippleKHR(VkCommandBuffer commandBuffer, uint lineStippleFactor, ushort lineStipplePattern)
@@ -5802,6 +5832,8 @@ namespace Evergine.Bindings.Vulkan
 			NativeLib.LoadFunction("vkGetPipelineIndirectMemoryRequirementsNV",  out vkGetPipelineIndirectMemoryRequirementsNV_ptr);
 			NativeLib.LoadFunction("vkCmdUpdatePipelineIndirectBufferNV",  out vkCmdUpdatePipelineIndirectBufferNV_ptr);
 			NativeLib.LoadFunction("vkGetPipelineIndirectDeviceAddressNV",  out vkGetPipelineIndirectDeviceAddressNV_ptr);
+			NativeLib.LoadFunction("vkGetApplicationDriverStateDataNV",  out vkGetApplicationDriverStateDataNV_ptr);
+			NativeLib.LoadFunction("vkRestoreApplicationDriverStateNV",  out vkRestoreApplicationDriverStateNV_ptr);
 			NativeLib.LoadFunction("vkGetNativeBufferPropertiesOHOS",  out vkGetNativeBufferPropertiesOHOS_ptr);
 			NativeLib.LoadFunction("vkGetMemoryNativeBufferOHOS",  out vkGetMemoryNativeBufferOHOS_ptr);
 			NativeLib.LoadFunction("vkCmdSetDepthClampEnableEXT",  out vkCmdSetDepthClampEnableEXT_ptr);
@@ -5869,9 +5901,9 @@ namespace Evergine.Bindings.Vulkan
 			NativeLib.LoadFunction("vkGetDynamicRenderingTilePropertiesQCOM",  out vkGetDynamicRenderingTilePropertiesQCOM_ptr);
 			NativeLib.LoadFunction("vkCreateSemaphoreSciSyncPoolNV",  out vkCreateSemaphoreSciSyncPoolNV_ptr);
 			NativeLib.LoadFunction("vkDestroySemaphoreSciSyncPoolNV",  out vkDestroySemaphoreSciSyncPoolNV_ptr);
-			NativeLib.LoadFunction("vkGetPhysicalDeviceCooperativeVectorPropertiesNV",  out vkGetPhysicalDeviceCooperativeVectorPropertiesNV_ptr);
-			NativeLib.LoadFunction("vkConvertCooperativeVectorMatrixNV",  out vkConvertCooperativeVectorMatrixNV_ptr);
-			NativeLib.LoadFunction("vkCmdConvertCooperativeVectorMatrixNV",  out vkCmdConvertCooperativeVectorMatrixNV_ptr);
+			NativeLib.LoadFunction("vkGetPhysicalDeviceCooperativeVectorPropertiesEXT",  out vkGetPhysicalDeviceCooperativeVectorPropertiesEXT_ptr);
+			NativeLib.LoadFunction("vkConvertCooperativeVectorMatrixEXT",  out vkConvertCooperativeVectorMatrixEXT_ptr);
+			NativeLib.LoadFunction("vkCmdConvertCooperativeVectorMatrixEXT",  out vkCmdConvertCooperativeVectorMatrixEXT_ptr);
 			NativeLib.LoadFunction("vkSetLatencySleepModeNV",  out vkSetLatencySleepModeNV_ptr);
 			NativeLib.LoadFunction("vkLatencySleepNV",  out vkLatencySleepNV_ptr);
 			NativeLib.LoadFunction("vkSetLatencyMarkerNV",  out vkSetLatencyMarkerNV_ptr);
@@ -6040,6 +6072,9 @@ namespace Evergine.Bindings.Vulkan
 			NativeLib.LoadFunction("vkGetRenderingAreaGranularityKHR",  out vkGetRenderingAreaGranularityKHR_ptr);
 			NativeLib.LoadFunction("vkGetDeviceImageSubresourceLayoutKHR",  out vkGetDeviceImageSubresourceLayoutKHR_ptr);
 			NativeLib.LoadFunction("vkGetImageSubresourceLayout2KHR",  out vkGetImageSubresourceLayout2KHR_ptr);
+			NativeLib.LoadFunction("vkGetPhysicalDeviceCooperativeVectorPropertiesNV",  out vkGetPhysicalDeviceCooperativeVectorPropertiesNV_ptr);
+			NativeLib.LoadFunction("vkConvertCooperativeVectorMatrixNV",  out vkConvertCooperativeVectorMatrixNV_ptr);
+			NativeLib.LoadFunction("vkCmdConvertCooperativeVectorMatrixNV",  out vkCmdConvertCooperativeVectorMatrixNV_ptr);
 			NativeLib.LoadFunction("vkCmdSetLineStippleKHR",  out vkCmdSetLineStippleKHR_ptr);
 			NativeLib.LoadFunction("vkCmdBindDescriptorSets2KHR",  out vkCmdBindDescriptorSets2KHR_ptr);
 			NativeLib.LoadFunction("vkCmdPushConstants2KHR",  out vkCmdPushConstants2KHR_ptr);

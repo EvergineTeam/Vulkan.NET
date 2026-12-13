@@ -86,6 +86,8 @@ branch of the member gitlab server.
         <tag name="APEX" author="Apex Compute" contact="Selim Sandal @selimsandal, selim@apexcompute.com" />
         <tag name="RFIVE" author="R5 Operating System" contact="@r5-operating-system" />
         <tag name="RENKU" author="RenkuOS" contact="Kevin Adams @KevinAdams05, kevinadams05@gmail.com" />
+        <tag name="COREAVI" author="Lynx Software Technologies, Inc." contact="Aidan Fabius @afabius" />
+        <tag name="LYNX" author="Lynx Software Technologies, Inc." contact="Aidan Fabius @afabius" />
     </tags>
 
     <types comment="Vulkan type definitions">
@@ -191,11 +193,11 @@ branch of the member gitlab server.
 #define <name>VKSC_API_VERSION_1_0</name> <type>VK_MAKE_API_VERSION</type>(VKSC_API_VARIANT, 1, 0, 0)// Patch version should always be set to 0</type>
 
         <type api="vulkan,vulkanbase" category="define">// Version of this file
-#define <name>VK_HEADER_VERSION</name> 369</type>
+#define <name>VK_HEADER_VERSION</name> 371</type>
         <type api="vulkan,vulkanbase" category="define" requires="VK_HEADER_VERSION">// Complete version of this file
 #define <name>VK_HEADER_VERSION_COMPLETE</name> <type>VK_MAKE_API_VERSION</type>(0, 1, 4, VK_HEADER_VERSION)</type>
         <type api="vulkansc" category="define">// Version of this file
-#define <name>VK_HEADER_VERSION</name> 22</type>
+#define <name>VK_HEADER_VERSION</name> 23</type>
         <type api="vulkansc" category="define" requires="VKSC_API_VARIANT">// Complete version of this file
 #define <name>VK_HEADER_VERSION_COMPLETE</name> <type>VK_MAKE_API_VERSION</type>(VKSC_API_VARIANT, 1, 0, VK_HEADER_VERSION)</type>
 
@@ -439,7 +441,12 @@ typedef void* <name>MTLSharedEvent_id</name>;
         <type requires="VkVideoEncodeRgbModelConversionFlagBitsVALVE" category="bitmask">typedef <type>VkFlags</type> <name>VkVideoEncodeRgbModelConversionFlagsVALVE</name>;</type>
         <type requires="VkVideoEncodeRgbRangeCompressionFlagBitsVALVE" category="bitmask">typedef <type>VkFlags</type> <name>VkVideoEncodeRgbRangeCompressionFlagsVALVE</name>;</type>
         <type requires="VkVideoEncodeRgbChromaOffsetFlagBitsVALVE" category="bitmask">typedef <type>VkFlags</type> <name>VkVideoEncodeRgbChromaOffsetFlagsVALVE</name>;</type>
+        <type requires="VkVideoEncodeDownsampledPicturesCapabilityFlagBitsNV" category="bitmask">typedef <type>VkFlags</type> <name>VkVideoEncodeDownsampledPicturesCapabilityFlagsNV</name>;</type>
+        <type requires="VkVideoEncodeDownsampledReferenceSourceFlagBitsNV" category="bitmask">typedef <type>VkFlags</type> <name>VkVideoEncodeDownsampledReferenceSourceFlagsNV</name>;</type>
+        <type requires="VkVideoEncodeDownsampleFactorFlagBitsNV" category="bitmask">typedef <type>VkFlags</type> <name>VkVideoEncodeDownsampleFactorFlagsNV</name>;</type>
+        <type requires="VkVideoEncodeDownsampledPictureComponentFlagBitsNV" category="bitmask">typedef <type>VkFlags</type> <name>VkVideoEncodeDownsampledPictureComponentFlagsNV</name>;</type>
         <type requires="VkSpirvResourceTypeFlagBitsEXT" category="bitmask">typedef <type>VkFlags</type> <name>VkSpirvResourceTypeFlagsEXT</name>;</type>
+        <type requires="VkVideoEncodeRateLimitedQuantizationMapFlagBitsNV" category="bitmask">typedef <type>VkFlags</type> <name>VkVideoEncodeRateLimitedQuantizationMapFlagsNV</name>;</type>
         <type requires="VkGpaSqShaderStageFlagBitsAMD" category="bitmask">typedef <type>VkFlags</type> <name>VkGpaSqShaderStageFlagsAMD</name>;</type>
         <type category="bitmask">typedef <type>VkFlags</type> <name>VkGpaPerfBlockPropertiesFlagsAMD</name>;</type>
         <type category="bitmask">typedef <type>VkFlags</type> <name>VkPhysicalDeviceGpaPropertiesFlagsAMD</name>;</type>
@@ -932,7 +939,8 @@ typedef void* <name>MTLSharedEvent_id</name>;
         <type name="VkCompressedTriangleFormatAMDX" category="enum" />
         <type name="VkDepthClampModeEXT" category="enum" />
         <type name="VkTileShadingRenderPassFlagBitsQCOM" category="enum" />
-        <type name="VkCooperativeVectorMatrixLayoutNV" category="enum" />
+        <type name="VkCooperativeVectorMatrixLayoutEXT" category="enum" />
+        <type category="enum" name="VkCooperativeVectorMatrixLayoutNV" alias="VkCooperativeVectorMatrixLayoutEXT" />
         <type name="VkAddressCopyFlagBitsKHR" category="enum" />
         <type name="VkTensorCreateFlagBitsARM" category="enum" />
         <type name="VkTensorUsageFlagBitsARM" category="enum" />
@@ -950,6 +958,12 @@ typedef void* <name>MTLSharedEvent_id</name>;
         <type name="VkVideoEncodeRgbModelConversionFlagBitsVALVE" category="enum" />
         <type name="VkVideoEncodeRgbRangeCompressionFlagBitsVALVE" category="enum" />
         <type name="VkVideoEncodeRgbChromaOffsetFlagBitsVALVE" category="enum" />
+        <type name="VkVideoEncodeRateLimitedQuantizationMapFlagBitsNV" category="enum" />
+        <type name="VkVideoEncodeDownsampledPicturesCapabilityFlagBitsNV" category="enum" />
+        <type name="VkVideoEncodeDownsampledReferenceSourceFlagBitsNV" category="enum" />
+        <type name="VkVideoEncodeDownsamplingFilterClassNV" category="enum" />
+        <type name="VkVideoEncodeDownsampleFactorFlagBitsNV" category="enum" />
+        <type name="VkVideoEncodeDownsampledPictureComponentFlagBitsNV" category="enum" />
         <type name="VkDescriptorMappingSourceEXT" category="enum" />
         <type name="VkSpirvResourceTypeFlagBitsEXT" category="enum" />
         <type name="VkGpaSqShaderStageFlagBitsAMD" category="enum" />
@@ -1412,7 +1426,7 @@ typedef void* <name>MTLSharedEvent_id</name>;
             <member><type>VkDescriptorSet</type>        <name>srcSet</name><comment>Source descriptor set</comment></member>
             <member><type>uint32_t</type>               <name>srcBinding</name><comment>Binding within the source descriptor set to copy from</comment></member>
             <member><type>uint32_t</type>               <name>srcArrayElement</name><comment>Array element within the source binding to copy from</comment></member>
-            <member externsync="maybe"><type>VkDescriptorSet</type>        <name>dstSet</name><comment>Destination descriptor set</comment></member>
+            <member><type>VkDescriptorSet</type>        <name>dstSet</name><comment>Destination descriptor set</comment></member>
             <member><type>uint32_t</type>               <name>dstBinding</name><comment>Binding within the destination descriptor set to copy to</comment></member>
             <member><type>uint32_t</type>               <name>dstArrayElement</name><comment>Array element within the destination binding to copy to</comment></member>
             <member><type>uint32_t</type>               <name>descriptorCount</name><comment>Number of descriptors to write (determines the size of the array pointed by pDescriptors)</comment></member>
@@ -3319,7 +3333,7 @@ typedef void* <name>MTLSharedEvent_id</name>;
         <type category="struct" name="VkSemaphoreGetFdInfoKHR">
             <member values="VK_STRUCTURE_TYPE_SEMAPHORE_GET_FD_INFO_KHR"><type>VkStructureType</type> <name>sType</name></member>
             <member optional="true">const <type>void</type>*                      <name>pNext</name></member>
-            <member><type>VkSemaphore</type>                      <name>semaphore</name></member>
+            <member externsync="true"><type>VkSemaphore</type>              <name>semaphore</name></member>
             <member><type>VkExternalSemaphoreHandleTypeFlagBits</type> <name>handleType</name></member>
         </type>
         <type category="struct" name="VkImportSemaphoreZirconHandleInfoFUCHSIA">
@@ -3389,7 +3403,7 @@ typedef void* <name>MTLSharedEvent_id</name>;
         <type category="struct" name="VkFenceGetFdInfoKHR">
             <member values="VK_STRUCTURE_TYPE_FENCE_GET_FD_INFO_KHR"><type>VkStructureType</type> <name>sType</name></member>
             <member optional="true">const <type>void</type>*                            <name>pNext</name></member>
-            <member><type>VkFence</type>                                <name>fence</name></member>
+            <member externsync="true"><type>VkFence</type>              <name>fence</name></member>
             <member><type>VkExternalFenceHandleTypeFlagBits</type>   <name>handleType</name></member>
         </type>
         <type category="struct" name="VkExportFenceSciSyncInfoNV" structextends="VkFenceCreateInfo">
@@ -5808,6 +5822,18 @@ typedef void* <name>MTLSharedEvent_id</name>;
             <member optional="true"><type>void</type>*        <name>pNext</name></member>
             <member><type>VkBool32</type>                           <name>ycbcrImageArrays</name></member>
         </type>
+        <type category="struct" name="VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV" structextends="VkPhysicalDeviceFeatures2,VkDeviceCreateInfo">
+            <member values="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV"><type>VkStructureType</type> <name>sType</name></member>
+            <member optional="true"><type>void</type>*        <name>pNext</name></member>
+            <member><type>VkBool32</type>                           <name>ycbcrImageMipmaps</name></member>
+        </type>
+        <type category="struct" name="VkYcbcrImageMipmapsImageFormatPropertiesNV" returnedonly="true" structextends="VkImageFormatProperties2">
+            <member values="VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV"><type>VkStructureType</type> <name>sType</name></member>
+            <member optional="true"><type>void</type>*                            <name>pNext</name></member>
+            <member><type>VkBool32</type>                         <name>multiLevelViews</name></member>
+            <member><type>VkBool32</type>                         <name>multiLevelYcbcrConversion</name></member>
+            <member><type>VkBool32</type>                         <name>preciseLevelDimensions</name></member>
+        </type>
         <type category="struct" name="VkImageViewHandleInfoNVX">
             <member values="VK_STRUCTURE_TYPE_IMAGE_VIEW_HANDLE_INFO_NVX"><type>VkStructureType</type> <name>sType</name></member>
             <member optional="true">const <type>void</type>*            <name>pNext</name></member>
@@ -7003,30 +7029,6 @@ typedef void* <name>MTLSharedEvent_id</name>;
             <member><type>VkBool32</type>                           <name>workgroupMemoryExplicitLayoutScalarBlockLayout</name></member>
             <member><type>VkBool32</type>                           <name>workgroupMemoryExplicitLayout8BitAccess</name></member>
             <member><type>VkBool32</type>                           <name>workgroupMemoryExplicitLayout16BitAccess</name></member>
-        </type>
-        <type category="struct" name="VkPhysicalDevicePortabilitySubsetFeaturesKHR" structextends="VkPhysicalDeviceFeatures2,VkDeviceCreateInfo">
-            <member values="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR"><type>VkStructureType</type> <name>sType</name></member>
-            <member optional="true"><type>void</type>*        <name>pNext</name></member>
-            <member><type>VkBool32</type>                           <name>constantAlphaColorBlendFactors</name></member>
-            <member><type>VkBool32</type>                           <name>events</name></member>
-            <member><type>VkBool32</type>                           <name>imageViewFormatReinterpretation</name></member>
-            <member><type>VkBool32</type>                           <name>imageViewFormatSwizzle</name></member>
-            <member><type>VkBool32</type>                           <name>imageView2DOn3DImage</name></member>
-            <member><type>VkBool32</type>                           <name>multisampleArrayImage</name></member>
-            <member><type>VkBool32</type>                           <name>mutableComparisonSamplers</name></member>
-            <member><type>VkBool32</type>                           <name>pointPolygons</name></member>
-            <member><type>VkBool32</type>                           <name>samplerMipLodBias</name></member>
-            <member><type>VkBool32</type>                           <name>separateStencilMaskRef</name></member>
-            <member><type>VkBool32</type>                           <name>shaderSampleRateInterpolationFunctions</name></member>
-            <member><type>VkBool32</type>                           <name>tessellationIsolines</name></member>
-            <member><type>VkBool32</type>                           <name>tessellationPointMode</name></member>
-            <member><type>VkBool32</type>                           <name>triangleFans</name></member>
-            <member><type>VkBool32</type>                           <name>vertexAttributeAccessBeyondStride</name></member>
-        </type>
-        <type category="struct" name="VkPhysicalDevicePortabilitySubsetPropertiesKHR" structextends="VkPhysicalDeviceProperties2" returnedonly="true" requiredlimittype="true">
-            <member values="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR"><type>VkStructureType</type> <name>sType</name></member>
-            <member optional="true"><type>void</type>*        <name>pNext</name></member>
-            <member limittype="min,pot"><type>uint32_t</type>  <name>minVertexInputBindingStrideAlignment</name></member>
         </type>
         <type category="struct" name="VkPhysicalDevice4444FormatsFeaturesEXT" structextends="VkPhysicalDeviceFeatures2,VkDeviceCreateInfo">
             <member values="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_4444_FORMATS_FEATURES_EXT"><type>VkStructureType</type> <name>sType</name></member>
@@ -8294,6 +8296,21 @@ typedef void* <name>MTLSharedEvent_id</name>;
             <member optional="true"><type>void</type>*                       <name>pNext</name></member>
             <member><type>VkBool32</type>                                    <name>videoEncodeQuantizationMap</name></member>
         </type>
+        <type category="struct" name="VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV" structextends="VkPhysicalDeviceFeatures2,VkDeviceCreateInfo">
+            <member values="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV"><type>VkStructureType</type> <name>sType</name></member>
+            <member optional="true"><type>void</type>*                       <name>pNext</name></member>
+            <member><type>VkBool32</type>                                    <name>videoEncodeRateLimitedQuantizationMap</name></member>
+        </type>
+        <type category="struct" name="VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV" returnedonly="true" structextends="VkVideoCapabilitiesKHR" requiredlimittype="true">
+            <member values="VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV"><type>VkStructureType</type> <name>sType</name></member>
+            <member optional="true"><type>void</type>*                  <name>pNext</name></member>
+            <member limittype="bitmask" optional="true"><type>VkVideoEncodeRateLimitedQuantizationMapFlagsNV</type> <name>rateLimitedDeltaFlags</name></member>
+        </type>
+        <type category="struct" name="VkVideoEncodeRateLimitedQuantizationMapInfoNV" structextends="VkVideoEncodeInfoKHR">
+            <member values="VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV"><type>VkStructureType</type> <name>sType</name></member>
+            <member optional="true">const <type>void</type>*            <name>pNext</name></member>
+            <member><type>VkBool32</type>                               <name>rateLimited</name></member>
+        </type>
         <type category="struct" name="VkQueryPoolVideoEncodeFeedbackCreateInfoKHR" structextends="VkQueryPoolCreateInfo">
             <member values="VK_STRUCTURE_TYPE_QUERY_POOL_VIDEO_ENCODE_FEEDBACK_CREATE_INFO_KHR"><type>VkStructureType</type> <name>sType</name></member>
             <member optional="true">const <type>void</type>*            <name>pNext</name></member>
@@ -8822,6 +8839,48 @@ typedef void* <name>MTLSharedEvent_id</name>;
             <member values="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_INTRA_REFRESH_FEATURES_KHR"><type>VkStructureType</type> <name>sType</name></member>
             <member optional="true"><type>void</type>*                       <name>pNext</name></member>
             <member><type>VkBool32</type>                                    <name>videoEncodeIntraRefresh</name></member>
+        </type>
+        <type category="struct" name="VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV" structextends="VkPhysicalDeviceFeatures2,VkDeviceCreateInfo">
+            <member values="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV"><type>VkStructureType</type> <name>sType</name></member>
+            <member optional="true"><type>void</type>*                       <name>pNext</name></member>
+            <member><type>VkBool32</type>                                    <name>videoEncodeDownsampledPictures</name></member>
+        </type>
+        <type category="struct" name="VkVideoEncodeDownsampledPicturesCapabilitiesNV" returnedonly="true" structextends="VkVideoCapabilitiesKHR" requiredlimittype="true">
+            <member values="VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV"><type>VkStructureType</type> <name>sType</name></member>
+            <member optional="true"><type>void</type>*                  <name>pNext</name></member>
+            <member limittype="bitmask" optional="true"><type>VkVideoEncodeDownsampledPicturesCapabilityFlagsNV</type> <name>flags</name></member>
+            <member limittype="bitmask" optional="true"><type>VkVideoEncodeDownsampledReferenceSourceFlagsNV</type> <name>supportedReferenceSources</name></member>
+            <member limittype="min"><type>VkExtent2D</type>             <name>minEncodeInputCodedExtent</name></member>
+            <member limittype="bitmask" optional="true"><type>VkVideoEncodeDownsampleFactorFlagsNV</type> <name>supportedDownsampleFactors</name></member>
+            <member limittype="noauto" optional="true"><type>VkVideoEncodeDownsampledPictureComponentFlagsNV</type> <name>requiredComponents</name></member>
+            <member limittype="min"><type>VkExtent2D</type>             <name>downsampledPictureGranularity</name></member>
+        </type>
+        <type category="struct" name="VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV" returnedonly="true" structextends="VkVideoEncodeQualityLevelPropertiesKHR">
+            <member values="VK_STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV"><type>VkStructureType</type> <name>sType</name></member>
+            <member optional="true"><type>void</type>*                  <name>pNext</name></member>
+            <member><type>VkBool32</type>                               <name>prefersDownsampledPictures</name></member>
+            <member optional="true"><type>VkVideoEncodeDownsampledReferenceSourceFlagBitsNV</type> <name>preferredReferenceSource</name></member>
+            <member optional="true"><type>VkVideoEncodeDownsampleFactorFlagsNV</type> <name>usedDownsampleFactors</name></member>
+        </type>
+        <type category="struct" name="VkVideoEncodeDownsampledPicturesInfoNV" structextends="VkVideoEncodeInfoKHR">
+            <member values="VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV"><type>VkStructureType</type> <name>sType</name></member>
+            <member optional="true">const <type>void</type>*            <name>pNext</name></member>
+            <member><type>VkVideoEncodeDownsampleFactorFlagsNV</type> <name>downsampleFactors</name></member>
+            <member><type>uint32_t</type>               <name>downsampledInputPictureCount</name></member>
+            <member len="downsampledInputPictureCount">const <type>VkVideoPictureResourceInfoKHR</type>*   <name>pDownsampledInputPictures</name></member>
+            <member><type>VkVideoEncodeDownsamplingFilterClassNV</type> <name>filterClass</name></member>
+            <member optional="true"><type>VkVideoEncodeDownsampledReferenceSourceFlagBitsNV</type> <name>referenceSource</name></member>
+            <member><type>VkVideoEncodeDownsampledPictureComponentFlagsNV</type> <name>components</name></member>
+        </type>
+        <type category="struct" name="VkVideoEncodeDownsampledPicturesSessionCreateInfoNV" structextends="VkVideoSessionCreateInfoKHR">
+            <member values="VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV"><type>VkStructureType</type> <name>sType</name></member>
+            <member optional="true">const <type>void</type>*            <name>pNext</name></member>
+            <member><type>VkVideoEncodeDownsampleFactorFlagsNV</type> <name>downsampleFactors</name></member>
+        </type>
+        <type category="struct" name="VkVideoEncodeDownsampledPictureImageCreateInfoNV" structextends="VkImageCreateInfo,VkPhysicalDeviceImageFormatInfo2">
+            <member values="VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV"><type>VkStructureType</type> <name>sType</name></member>
+            <member optional="true">const <type>void</type>*            <name>pNext</name></member>
+            <member><type>VkVideoEncodeDownsampleFactorFlagsNV</type> <name>downsampleFactors</name></member>
         </type>
         <type category="struct" name="VkCuModuleCreateInfoNVX">
             <member values="VK_STRUCTURE_TYPE_CU_MODULE_CREATE_INFO_NVX"><type>VkStructureType</type> <name>sType</name></member>
@@ -9745,6 +9804,11 @@ typedef void* <name>MTLSharedEvent_id</name>;
         <type category="struct" name="VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD" structextends="VkPhysicalDeviceFeatures2,VkDeviceCreateInfo">
             <member values="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_AMD"><type>VkStructureType</type> <name>sType</name></member>
             <member noautovalidity="true" optional="true"><type>void</type>*        <name>pNext</name></member>
+            <member featurelink="shaderEarlyAndLateFragmentTestsAMD"><type>VkBool32</type>                           <name>shaderEarlyAndLateFragmentTests</name></member>
+        </type>
+        <type category="struct" name="VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT" structextends="VkPhysicalDeviceFeatures2,VkDeviceCreateInfo">
+            <member values="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT"><type>VkStructureType</type> <name>sType</name></member>
+            <member noautovalidity="true" optional="true"><type>void</type>*        <name>pNext</name></member>
             <member><type>VkBool32</type>                           <name>shaderEarlyAndLateFragmentTests</name></member>
         </type>
         <type category="struct" name="VkExternalMemoryAcquireUnmodifiedEXT" structextends="VkBufferMemoryBarrier,VkBufferMemoryBarrier2,VkImageMemoryBarrier,VkImageMemoryBarrier2">
@@ -10008,6 +10072,22 @@ typedef void* <name>MTLSharedEvent_id</name>;
             <member optional="true"><type>void</type>*               <name>pNext</name></member>
             <member><type>VkBool32</type>                            <name>deviceFault</name></member>
             <member><type>VkBool32</type>                            <name>deviceFaultVendorBinary</name></member>
+        </type>
+        <type category="struct" name="VkPhysicalDeviceApplicationDriverStateFeaturesNV" structextends="VkPhysicalDeviceFeatures2,VkDeviceCreateInfo">
+            <member values="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV"><type>VkStructureType</type> <name>sType</name></member>
+            <member optional="true"><type>void</type>*               <name>pNext</name></member>
+            <member><type>VkBool32</type>                            <name>applicationDriverState</name></member>
+        </type>
+        <type category="struct" name="VkPhysicalDeviceApplicationDriverStatePropertiesNV" structextends="VkPhysicalDeviceProperties2" returnedonly="true" requiredlimittype="true">
+            <member values="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV"><type>VkStructureType</type> <name>sType</name></member>
+            <member optional="true"><type>void</type>*                  <name>pNext</name></member>
+            <member limittype="noauto"><type>uint8_t</type>             <name>driverStateCompatUUID</name>[<enum>VK_UUID_SIZE</enum>]</member>
+        </type>
+        <type category="struct" name="VkApplicationDriverStateRestoreInfoNV">
+            <member values="VK_STRUCTURE_TYPE_APPLICATION_DRIVER_STATE_RESTORE_INFO_NV"><type>VkStructureType</type> <name>sType</name></member>
+            <member optional="true">const <type>void</type>*            <name>pNext</name></member>
+            <member><type>size_t</type>                                <name>restoreDataSize</name></member>
+            <member optional="true" len="restoreDataSize">const <type>void</type>*            <name>pRestoreData</name></member>
         </type>
         <type category="struct" name="VkDeviceFaultAddressInfoKHR" returnedonly="true">
             <member><type>VkDeviceFaultAddressTypeKHR</type>         <name>addressType</name></member>
@@ -11039,11 +11119,18 @@ typedef void* <name>MTLSharedEvent_id</name>;
         <type category="struct" name="VkPhysicalDeviceCooperativeVectorFeaturesNV" structextends="VkPhysicalDeviceFeatures2,VkDeviceCreateInfo">
             <member values="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV"><type>VkStructureType</type> <name>sType</name></member>
             <member optional="true"><type>void</type>*               <name>pNext</name></member>
+            <member featurelink="cooperativeVectorNV"><type>VkBool32</type>     <name>cooperativeVector</name></member>
+            <member featurelink="cooperativeVectorTrainingNV"><type>VkBool32</type> <name>cooperativeVectorTraining</name></member>
+        </type>
+        <type category="struct" name="VkPhysicalDeviceCooperativeVectorFeaturesEXT" structextends="VkPhysicalDeviceFeatures2,VkDeviceCreateInfo">
+            <member values="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT"><type>VkStructureType</type> <name>sType</name></member>
+            <member optional="true"><type>void</type>*               <name>pNext</name></member>
             <member><type>VkBool32</type>                            <name>cooperativeVector</name></member>
             <member><type>VkBool32</type>                            <name>cooperativeVectorTraining</name></member>
+            <member><type>VkBool32</type>                            <name>cooperativeVectorRobustBufferAccess</name></member>
         </type>
-        <type category="struct" name="VkCooperativeVectorPropertiesNV">
-            <member values="VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV"><type>VkStructureType</type> <name>sType</name></member>
+        <type category="struct" name="VkCooperativeVectorPropertiesEXT">
+            <member values="VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT"><type>VkStructureType</type> <name>sType</name></member>
             <member optional="true"><type>void</type>*               <name>pNext</name></member>
             <member><type>VkComponentTypeKHR</type>                  <name>inputType</name></member>
             <member><type>VkComponentTypeKHR</type>                  <name>inputInterpretation</name></member>
@@ -11052,16 +11139,18 @@ typedef void* <name>MTLSharedEvent_id</name>;
             <member><type>VkComponentTypeKHR</type>                  <name>resultType</name></member>
             <member><type>VkBool32</type>                            <name>transpose</name></member>
         </type>
-        <type category="struct" name="VkPhysicalDeviceCooperativeVectorPropertiesNV" returnedonly="true" structextends="VkPhysicalDeviceProperties2" requiredlimittype="true">
-            <member values="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV"><type>VkStructureType</type> <name>sType</name></member>
+        <type category="struct" name="VkCooperativeVectorPropertiesNV" alias="VkCooperativeVectorPropertiesEXT" />
+        <type category="struct" name="VkPhysicalDeviceCooperativeVectorPropertiesEXT" returnedonly="true" structextends="VkPhysicalDeviceProperties2" requiredlimittype="true">
+            <member values="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT"><type>VkStructureType</type> <name>sType</name></member>
             <member optional="true"><type>void</type>*                               <name>pNext</name></member>
             <member limittype="bitmask"><type>VkShaderStageFlags</type>              <name>cooperativeVectorSupportedStages</name></member>
             <member limittype="exact"><type>VkBool32</type>                          <name>cooperativeVectorTrainingFloat16Accumulation</name></member>
             <member limittype="exact"><type>VkBool32</type>                          <name>cooperativeVectorTrainingFloat32Accumulation</name></member>
             <member limittype="max"><type>uint32_t</type>                            <name>maxCooperativeVectorComponents</name></member>
         </type>
-        <type category="struct" name="VkConvertCooperativeVectorMatrixInfoNV">
-            <member values="VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV"><type>VkStructureType</type> <name>sType</name></member>
+        <type category="struct" name="VkPhysicalDeviceCooperativeVectorPropertiesNV" alias="VkPhysicalDeviceCooperativeVectorPropertiesEXT" />
+        <type category="struct" name="VkConvertCooperativeVectorMatrixInfoEXT">
+            <member values="VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT"><type>VkStructureType</type> <name>sType</name></member>
             <member optional="true">const <type>void</type>*                         <name>pNext</name></member>
             <member><type>size_t</type>                                              <name>srcSize</name></member>
             <member><type>VkDeviceOrHostAddressConstKHR</type>                       <name>srcData</name></member>
@@ -11071,11 +11160,12 @@ typedef void* <name>MTLSharedEvent_id</name>;
             <member><type>VkComponentTypeKHR</type>                                  <name>dstComponentType</name></member>
             <member><type>uint32_t</type>                                            <name>numRows</name></member>
             <member><type>uint32_t</type>                                            <name>numColumns</name></member>
-            <member><type>VkCooperativeVectorMatrixLayoutNV</type>                   <name>srcLayout</name></member>
+            <member><type>VkCooperativeVectorMatrixLayoutEXT</type>                  <name>srcLayout</name></member>
             <member><type>size_t</type>                                              <name>srcStride</name></member>
-            <member><type>VkCooperativeVectorMatrixLayoutNV</type>                   <name>dstLayout</name></member>
+            <member><type>VkCooperativeVectorMatrixLayoutEXT</type>                  <name>dstLayout</name></member>
             <member><type>size_t</type>                                              <name>dstStride</name></member>
         </type>
+        <type category="struct" name="VkConvertCooperativeVectorMatrixInfoNV" alias="VkConvertCooperativeVectorMatrixInfoEXT" />
         <type category="struct" name="VkPhysicalDeviceTileShadingFeaturesQCOM" structextends="VkPhysicalDeviceFeatures2,VkDeviceCreateInfo">
             <member values="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TILE_SHADING_FEATURES_QCOM"><type>VkStructureType</type> <name>sType</name></member>
             <member optional="true" noautovalidity="true"><type>void</type>*        <name>pNext</name></member>
@@ -12237,6 +12327,11 @@ typedef void* <name>MTLSharedEvent_id</name>;
             <member values="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_LAYOUTS_FEATURES_ARM"><type>VkStructureType</type> <name>sType</name></member>
             <member optional="true"><type>void</type>* <name>pNext</name></member>
             <member><type>VkBool32</type>                    <name>cooperativeMatrixArmLayouts</name></member>
+        </type>
+        <type category="struct" name="VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT" structextends="VkPhysicalDeviceFeatures2,VkDeviceCreateInfo">
+          <member values="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT"><type>VkStructureType</type> <name>sType</name></member>
+          <member optional="true" noautovalidity="true"><type>void</type>*      <name>pNext</name></member>
+          <member><type>VkBool32</type>                                         <name>externalSemaphoreDrmSyncobj</name></member>
         </type>
     </types>
 
@@ -13568,6 +13663,7 @@ typedef void* <name>MTLSharedEvent_id</name>;
         <enum value="33" name="VK_DRIVER_ID_NIKKI" comment="nikki Vulkan-on-WebGPU implementation" />
         <enum value="34" name="VK_DRIVER_ID_MOMOTEN" comment="momoten Vulkan-on-OpenCL implementation" />
         <enum value="35" name="VK_DRIVER_ID_AURORA_BOREALIS" comment="Aurora Silicon" />
+        <enum value="36" name="VK_DRIVER_ID_MESA_DORAJI" comment="Mesa open source project" />
     </enums>
     <enums name="VkConditionalRenderingFlagBitsEXT" type="bitmask">
         <enum bitpos="0" name="VK_CONDITIONAL_RENDERING_INVERTED_BIT_EXT" />
@@ -14539,11 +14635,11 @@ typedef void* <name>MTLSharedEvent_id</name>;
         <enum bitpos="0" name="VK_TILE_SHADING_RENDER_PASS_ENABLE_BIT_QCOM" />
         <enum bitpos="1" name="VK_TILE_SHADING_RENDER_PASS_PER_TILE_EXECUTION_BIT_QCOM" />
     </enums>
-    <enums name="VkCooperativeVectorMatrixLayoutNV" type="enum">
-        <enum value="0" name="VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_NV" />
-        <enum value="1" name="VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_NV" />
-        <enum value="2" name="VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_NV" />
-        <enum value="3" name="VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL_NV" />
+    <enums name="VkCooperativeVectorMatrixLayoutEXT" type="enum">
+        <enum value="0" name="VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_EXT" />
+        <enum value="1" name="VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_EXT" />
+        <enum value="2" name="VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_EXT" />
+        <enum value="3" name="VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL_EXT" />
     </enums>
     <enums name="VkAddressCopyFlagBitsKHR" type="bitmask">
         <enum bitpos="0" name="VK_ADDRESS_COPY_DEVICE_LOCAL_BIT_KHR" />
@@ -14605,6 +14701,10 @@ typedef void* <name>MTLSharedEvent_id</name>;
         <enum value="1" name="VK_THROTTLE_HINT_TYPE_LOW_SEC" />
         <enum value="2" name="VK_THROTTLE_HINT_TYPE_HIGH_SEC" />
     </enums>
+    <enums name="VkVideoEncodeRateLimitedQuantizationMapFlagBitsNV" type="bitmask">
+        <enum bitpos="0" name="VK_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_LIMIT_NEGATIVE_DELTAS_BIT_NV" />
+        <enum bitpos="1" name="VK_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_LIMIT_POSITIVE_DELTAS_BIT_NV" />
+    </enums>
     <enums name="VkVideoEncodeRgbModelConversionFlagBitsVALVE" type="bitmask">
         <enum bitpos="0" name="VK_VIDEO_ENCODE_RGB_MODEL_CONVERSION_RGB_IDENTITY_BIT_VALVE" />
         <enum bitpos="1" name="VK_VIDEO_ENCODE_RGB_MODEL_CONVERSION_YCBCR_IDENTITY_BIT_VALVE" />
@@ -14619,6 +14719,31 @@ typedef void* <name>MTLSharedEvent_id</name>;
     <enums name="VkVideoEncodeRgbChromaOffsetFlagBitsVALVE" type="bitmask">
         <enum bitpos="0" name="VK_VIDEO_ENCODE_RGB_CHROMA_OFFSET_COSITED_EVEN_BIT_VALVE" />
         <enum bitpos="1" name="VK_VIDEO_ENCODE_RGB_CHROMA_OFFSET_MIDPOINT_BIT_VALVE" />
+    </enums>
+    <enums name="VkVideoEncodeDownsampledPicturesCapabilityFlagBitsNV" type="bitmask">
+        <enum bitpos="0" name="VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITY_DOWNSAMPLED_INPUT_BIT_NV" />
+        <enum bitpos="1" name="VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITY_IMPLEMENTATION_DOWNSAMPLING_BIT_NV" />
+        <enum bitpos="2" name="VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITY_ENCODE_INPUT_MARGIN_READ_BIT_NV" />
+        <enum bitpos="3" name="VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITY_DOWNSAMPLED_MARGIN_READ_BIT_NV" />
+    </enums>
+    <enums name="VkVideoEncodeDownsampledReferenceSourceFlagBitsNV" type="bitmask">
+        <enum value="0" name="VK_VIDEO_ENCODE_DOWNSAMPLED_REFERENCE_SOURCE_NONE_NV" />
+        <comment>Bits 0 and 1 are reserved for sources whose downsampled reference pictures the application writes</comment>
+        <enum bitpos="2" name="VK_VIDEO_ENCODE_DOWNSAMPLED_REFERENCE_SOURCE_IMPLEMENTATION_BIT_NV" />
+    </enums>
+    <enums name="VkVideoEncodeDownsamplingFilterClassNV" type="enum">
+        <enum value="0" name="VK_VIDEO_ENCODE_DOWNSAMPLING_FILTER_CLASS_LOW_PASS_NV" />
+        <enum value="1" name="VK_VIDEO_ENCODE_DOWNSAMPLING_FILTER_CLASS_POINT_SAMPLED_NV" />
+    </enums>
+    <enums name="VkVideoEncodeDownsampleFactorFlagBitsNV" type="bitmask">
+        <enum bitpos="0" name="VK_VIDEO_ENCODE_DOWNSAMPLE_FACTOR_2X2_BIT_NV" />
+        <enum bitpos="1" name="VK_VIDEO_ENCODE_DOWNSAMPLE_FACTOR_4X4_BIT_NV" />
+        <enum bitpos="2" name="VK_VIDEO_ENCODE_DOWNSAMPLE_FACTOR_8X8_BIT_NV" />
+        <enum bitpos="3" name="VK_VIDEO_ENCODE_DOWNSAMPLE_FACTOR_16X16_BIT_NV" />
+    </enums>
+    <enums name="VkVideoEncodeDownsampledPictureComponentFlagBitsNV" type="bitmask">
+        <enum bitpos="0" name="VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_COMPONENT_LUMA_BIT_NV" />
+        <enum bitpos="1" name="VK_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_COMPONENT_CHROMA_BIT_NV" />
     </enums>
     <enums name="VkSwapchainImageUsageFlagBitsOHOS" type="bitmask">
         <enum bitpos="0" name="VK_SWAPCHAIN_IMAGE_USAGE_SHARED_BIT_OHOS" />
@@ -15413,7 +15538,7 @@ endif::VK_KHR_internally_synchronized_queues[]
             <param optional="true"><type>uint32_t</type> <name>descriptorWriteCount</name></param>
             <param len="descriptorWriteCount" externsync="maybe:pDescriptorWrites[].dstSet">const <type>VkWriteDescriptorSet</type>* <name>pDescriptorWrites</name></param>
             <param optional="true"><type>uint32_t</type> <name>descriptorCopyCount</name></param>
-            <param len="descriptorCopyCount">const <type>VkCopyDescriptorSet</type>* <name>pDescriptorCopies</name></param>
+            <param len="descriptorCopyCount" externsync="maybe:pDescriptorCopies[].dstSet">const <type>VkCopyDescriptorSet</type>* <name>pDescriptorCopies</name></param>
         </command>
         <command export="vulkan,vulkansc" successcodes="VK_SUCCESS" errorcodes="VK_ERROR_OUT_OF_HOST_MEMORY,VK_ERROR_OUT_OF_DEVICE_MEMORY,VK_ERROR_UNKNOWN,VK_ERROR_VALIDATION_FAILED">
             <proto><type>VkResult</type> <name>vkCreateFramebuffer</name></proto>
@@ -16985,6 +17110,17 @@ endif::VK_KHR_internally_synchronized_queues[]
             <param externsync="true"><type>VkValidationCacheEXT</type> <name>dstCache</name></param>
             <param><type>uint32_t</type> <name>srcCacheCount</name></param>
             <param len="srcCacheCount">const <type>VkValidationCacheEXT</type>* <name>pSrcCaches</name></param>
+        </command>
+        <command successcodes="VK_SUCCESS,VK_INCOMPLETE" errorcodes="VK_ERROR_OUT_OF_HOST_MEMORY,VK_ERROR_OUT_OF_DEVICE_MEMORY,VK_ERROR_FEATURE_NOT_PRESENT,VK_ERROR_NOT_ENOUGH_SPACE_KHR,VK_ERROR_UNKNOWN,VK_ERROR_VALIDATION_FAILED">
+            <proto><type>VkResult</type> <name>vkGetApplicationDriverStateDataNV</name></proto>
+            <param><type>VkPhysicalDevice</type> <name>physicalDevice</name></param>
+            <param optional="false,true"><type>size_t</type>* <name>pDataSize</name></param>
+            <param optional="true" len="pDataSize"><type>void</type>* <name>pData</name></param>
+        </command>
+        <command successcodes="VK_SUCCESS" errorcodes="VK_ERROR_INCOMPATIBLE_APPLICATION_DRIVER_STATE_NV,VK_ERROR_OUT_OF_HOST_MEMORY,VK_ERROR_OUT_OF_DEVICE_MEMORY,VK_ERROR_FEATURE_NOT_PRESENT,VK_ERROR_INITIALIZATION_FAILED,VK_ERROR_UNKNOWN,VK_ERROR_VALIDATION_FAILED">
+            <proto><type>VkResult</type> <name>vkRestoreApplicationDriverStateNV</name></proto>
+            <param externsync="true"><type>VkPhysicalDevice</type> <name>physicalDevice</name></param>
+            <param>const <type>VkApplicationDriverStateRestoreInfoNV</type>* <name>pRestoreInfo</name></param>
         </command>
         <command export="vulkan,vulkansc">
             <proto><type>void</type> <name>vkGetDescriptorSetLayoutSupport</name></proto>
@@ -19319,22 +19455,25 @@ endif::VK_KHR_internally_synchronized_queues[]
             <param><type>VkMemoryMetalHandlePropertiesEXT</type>* <name>pMemoryMetalHandleProperties</name></param>
         </command>
         <command successcodes="VK_SUCCESS,VK_INCOMPLETE" errorcodes="VK_ERROR_OUT_OF_HOST_MEMORY,VK_ERROR_OUT_OF_DEVICE_MEMORY,VK_ERROR_UNKNOWN,VK_ERROR_VALIDATION_FAILED">
-            <proto><type>VkResult</type> <name>vkGetPhysicalDeviceCooperativeVectorPropertiesNV</name></proto>
+            <proto><type>VkResult</type> <name>vkGetPhysicalDeviceCooperativeVectorPropertiesEXT</name></proto>
             <param><type>VkPhysicalDevice</type> <name>physicalDevice</name></param>
             <param optional="false,true"><type>uint32_t</type>* <name>pPropertyCount</name></param>
-            <param optional="true" len="pPropertyCount"><type>VkCooperativeVectorPropertiesNV</type>* <name>pProperties</name></param>
+            <param optional="true" len="pPropertyCount"><type>VkCooperativeVectorPropertiesEXT</type>* <name>pProperties</name></param>
         </command>
-        <command successcodes="VK_SUCCESS,VK_INCOMPLETE" errorcodes="VK_ERROR_OUT_OF_HOST_MEMORY,VK_ERROR_UNKNOWN,VK_ERROR_VALIDATION_FAILED">
-            <proto><type>VkResult</type> <name>vkConvertCooperativeVectorMatrixNV</name></proto>
+        <command name="vkGetPhysicalDeviceCooperativeVectorPropertiesNV" alias="vkGetPhysicalDeviceCooperativeVectorPropertiesEXT" />
+        <command successcodes="VK_SUCCESS" errorcodes="VK_ERROR_OUT_OF_HOST_MEMORY,VK_ERROR_UNKNOWN,VK_ERROR_VALIDATION_FAILED">
+            <proto><type>VkResult</type> <name>vkConvertCooperativeVectorMatrixEXT</name></proto>
             <param><type>VkDevice</type> <name>device</name></param>
-            <param>const <type>VkConvertCooperativeVectorMatrixInfoNV</type>* <name>pInfo</name></param>
+            <param>const <type>VkConvertCooperativeVectorMatrixInfoEXT</type>* <name>pInfo</name></param>
         </command>
+        <command name="vkConvertCooperativeVectorMatrixNV" alias="vkConvertCooperativeVectorMatrixEXT" />
         <command conditionalrendering="false" queues="VK_QUEUE_GRAPHICS_BIT,VK_QUEUE_COMPUTE_BIT" renderpass="outside" cmdbufferlevel="primary,secondary" tasks="action">
-            <proto><type>void</type> <name>vkCmdConvertCooperativeVectorMatrixNV</name></proto>
+            <proto><type>void</type> <name>vkCmdConvertCooperativeVectorMatrixEXT</name></proto>
             <param externsync="true"><type>VkCommandBuffer</type> <name>commandBuffer</name></param>
             <param><type>uint32_t</type> <name>infoCount</name></param>
-            <param len="infoCount">const <type>VkConvertCooperativeVectorMatrixInfoNV</type>* <name>pInfos</name></param>
+            <param len="infoCount">const <type>VkConvertCooperativeVectorMatrixInfoEXT</type>* <name>pInfos</name></param>
         </command>
+        <command name="vkCmdConvertCooperativeVectorMatrixNV" alias="vkCmdConvertCooperativeVectorMatrixEXT" />
         <command conditionalrendering="true" queues="VK_QUEUE_COMPUTE_BIT" renderpass="inside" cmdbufferlevel="primary,secondary" tasks="action">
             <proto><type>void</type> <name>vkCmdDispatchTileQCOM</name></proto>
             <param><type>VkCommandBuffer</type> <name>commandBuffer</name></param>
@@ -19695,7 +19834,7 @@ endif::VK_KHR_internally_synchronized_queues[]
             <param optional="true"><type>VkAddressCommandFlagsKHR</type> <name>dstFlags</name></param>
             <param><type>uint32_t</type>                            <name>data</name></param>
         </command>
-        <command conditionalrendering="false" queues="VK_QUEUE_TRANSFER_BIT" renderpass="outside" cmdbufferlevel="primary,secondary" tasks="action">
+        <command conditionalrendering="false" queues="VK_QUEUE_GRAPHICS_BIT,VK_QUEUE_COMPUTE_BIT" renderpass="outside" cmdbufferlevel="primary,secondary" tasks="action">
             <proto><type>void</type> <name>vkCmdCopyQueryPoolResultsToMemoryKHR</name></proto>
             <param externsync="true"><type>VkCommandBuffer</type>   <name>commandBuffer</name></param>
             <param><type>VkQueryPool</type>                         <name>queryPool</name></param>
@@ -19804,7 +19943,7 @@ endif::VK_KHR_internally_synchronized_queues[]
             <param><type>VkPhysicalDevice</type>                                 <name>physicalDevice</name></param>
             <param><type>uint32_t</type>                                         <name>queueFamilyIndex</name></param>
             <param>const <type>VkQueueFamilyDataGraphPropertiesARM</type>*       <name>pQueueFamilyDataGraphProperties</name></param>
-            <param noautovalidity="true"><type>VkBaseOutStructure</type>*        <name>pProperties</name></param>
+            <param noautovalidity="true" validstructs="VkQueueFamilyDataGraphTOSAPropertiesARM,VkQueueFamilyDataGraphOpticalFlowPropertiesARM"><type>VkBaseOutStructure</type>*        <name>pProperties</name></param>
         </command>
         <command conditionalrendering="false" queues="VK_QUEUE_COMPUTE_BIT" renderpass="outside" cmdbufferlevel="primary,secondary" tasks="state">
             <proto><type>void</type> <name>vkCmdSetDispatchParametersARM</name></proto>
@@ -24652,18 +24791,11 @@ endif::VK_KHR_internally_synchronized_queues[]
                 <enum value="&quot;VK_EXT_shader_viewport_index_layer&quot;" name="VK_EXT_SHADER_VIEWPORT_INDEX_LAYER_EXTENSION_NAME" />
             </require>
         </extension>
-        <extension name="VK_KHR_portability_subset" number="164" type="device" depends="VK_KHR_get_physical_device_properties2,VK_VERSION_1_1" author="KHR" contact="Bill Hollings @billhollings" platform="provisional" supported="vulkan" provisional="true" ratified="vulkan" nofeatures="true">
+        <extension name="VK_KHR_portability_subset" number="164" type="device" author="KHR" supported="disabled" comment="Extension permanently disabled. Extension number should not be reused" ratified="vulkan">
             <require>
                 <enum value="1" name="VK_KHR_PORTABILITY_SUBSET_SPEC_VERSION" />
                 <enum value="&quot;VK_KHR_portability_subset&quot;" name="VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME" />
-                <enum offset="0" extends="VkStructureType" name="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR" protect="VK_ENABLE_BETA_EXTENSIONS" />
-                <enum offset="1" extends="VkStructureType" name="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR" protect="VK_ENABLE_BETA_EXTENSIONS" />
-                <type name="VkPhysicalDevicePortabilitySubsetFeaturesKHR" />
-                <type name="VkPhysicalDevicePortabilitySubsetPropertiesKHR" />
             </require>
-            <remove>
-                <feature name="robustBufferAccess" struct="VkPhysicalDeviceFeatures" />
-            </remove>
         </extension>
         <extension name="VK_NV_shading_rate_image" number="165" type="device" depends="VK_KHR_get_physical_device_properties2,VK_VERSION_1_1" author="NV" contact="Pat Brown @nvpbrown" supported="vulkan">
             <require>
@@ -28671,10 +28803,20 @@ endif::VK_KHR_internally_synchronized_queues[]
                 <enum value="&quot;VK_NV_extension_432&quot;" name="VK_NV_EXTENSION_432_EXTENSION_NAME" />
             </require>
         </extension>
-        <extension name="VK_NV_extension_433" number="433" author="NV" contact="Sourav Parmar @souravpNV" supported="disabled">
+        <extension name="VK_NV_application_driver_state" number="433" type="instance" author="NV" contact="Sourav Parmar @souravpNV" depends="VK_VERSION_1_2+(VK_KHR_get_physical_device_properties2,VK_VERSION_1_1)" supported="vulkan" specialuse="devtools">
             <require>
-                <enum value="0" name="VK_NV_EXTENSION_433_SPEC_VERSION" />
-                <enum value="&quot;VK_NV_extension_433&quot;" name="VK_NV_EXTENSION_433_EXTENSION_NAME" />
+                <enum value="1" name="VK_NV_APPLICATION_DRIVER_STATE_SPEC_VERSION" />
+                <enum value="&quot;VK_NV_application_driver_state&quot;" name="VK_NV_APPLICATION_DRIVER_STATE_EXTENSION_NAME" />
+                <enum offset="0" extends="VkStructureType" name="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV" />
+                <enum offset="1" extends="VkStructureType" name="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV" />
+                <enum offset="2" extends="VkStructureType" name="VK_STRUCTURE_TYPE_APPLICATION_DRIVER_STATE_RESTORE_INFO_NV" />
+                <enum offset="0" extends="VkResult" dir="-" name="VK_ERROR_INCOMPATIBLE_APPLICATION_DRIVER_STATE_NV" />
+                <type name="VkPhysicalDeviceApplicationDriverStateFeaturesNV" />
+                <type name="VkPhysicalDeviceApplicationDriverStatePropertiesNV" />
+                <type name="VkApplicationDriverStateRestoreInfoNV" />
+                <command name="vkGetApplicationDriverStateDataNV" />
+                <command name="vkRestoreApplicationDriverStateNV" />
+                <feature name="applicationDriverState" struct="VkPhysicalDeviceApplicationDriverStateFeaturesNV" />
             </require>
         </extension>
         <extension name="VK_GOOGLE_surfaceless_query" number="434" type="instance" depends="VK_KHR_surface" author="GOOGLE" contact="Shahbaz Youssefi @syoussefi" specialuse="glemulation" supported="vulkan" nofeatures="true">
@@ -28870,7 +29012,7 @@ endif::VK_KHR_internally_synchronized_queues[]
                 <enum value="&quot;VK_GOOGLE_extension_455&quot;" name="VK_GOOGLE_EXTENSION_455_EXTENSION_NAME" />
             </require>
         </extension>
-        <extension name="VK_EXT_extended_dynamic_state3" number="456" type="device" depends="VK_KHR_get_physical_device_properties2,VK_VERSION_1_1" author="NV" contact="Piers Daniell @pdaniell-nv" supported="vulkan" ratified="vulkan">
+        <extension name="VK_EXT_extended_dynamic_state3" number="456" type="device" depends="VK_KHR_get_physical_device_properties2,VK_VERSION_1_1" author="NV" contact="Piers Daniell @pdaniell-nv" supported="vulkan,vulkansc" ratified="vulkan,vulkansc">
             <require>
                 <enum value="2" name="VK_EXT_EXTENDED_DYNAMIC_STATE_3_SPEC_VERSION" />
                 <enum value="&quot;VK_EXT_extended_dynamic_state3&quot;" name="VK_EXT_EXTENDED_DYNAMIC_STATE_3_EXTENSION_NAME" />
@@ -29828,19 +29970,23 @@ endif::VK_KHR_internally_synchronized_queues[]
                 <feature name="rayTracingInvocationReorder" struct="VkPhysicalDeviceRayTracingInvocationReorderFeaturesNV" />
             </require>
         </extension>
-        <extension name="VK_NV_cooperative_vector" number="492" author="NV" depends="VK_KHR_get_physical_device_properties2,VK_VERSION_1_1" type="device" contact="Jeff Bolz @jeffbolznv" supported="vulkan">
+        <extension name="VK_NV_cooperative_vector" number="492" author="NV" depends="VK_KHR_get_physical_device_properties2,VK_VERSION_1_1" type="device" contact="Jeff Bolz @jeffbolznv" promotedto="VK_EXT_cooperative_vector" supported="vulkan">
             <require>
                 <enum value="4" name="VK_NV_COOPERATIVE_VECTOR_SPEC_VERSION" />
                 <enum value="&quot;VK_NV_cooperative_vector&quot;" name="VK_NV_COOPERATIVE_VECTOR_EXTENSION_NAME" />
                 <enum offset="0" extends="VkStructureType" name="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV" />
-                <enum offset="1" extends="VkStructureType" name="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV" />
-                <enum offset="2" extends="VkStructureType" name="VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV" />
-                <enum offset="4" extends="VkStructureType" name="VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV" />
-                <enum offset="0" extends="VkComponentTypeKHR" name="VK_COMPONENT_TYPE_SINT8_PACKED_NV" />
-                <enum offset="1" extends="VkComponentTypeKHR" name="VK_COMPONENT_TYPE_UINT8_PACKED_NV" />
+                <enum extends="VkStructureType" name="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV" alias="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT" />
+                <enum extends="VkStructureType" name="VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV" alias="VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT" />
+                <enum extends="VkStructureType" name="VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV" alias="VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT" />
+                <enum extends="VkComponentTypeKHR" name="VK_COMPONENT_TYPE_SINT8_PACKED_NV" alias="VK_COMPONENT_TYPE_SINT8_PACKED_EXT" />
+                <enum extends="VkComponentTypeKHR" name="VK_COMPONENT_TYPE_UINT8_PACKED_NV" alias="VK_COMPONENT_TYPE_UINT8_PACKED_EXT" />
                 <enum extends="VkComponentTypeKHR" name="VK_COMPONENT_TYPE_FLOAT_E4M3_NV" alias="VK_COMPONENT_TYPE_FLOAT8_E4M3_EXT" />
                 <enum extends="VkComponentTypeKHR" name="VK_COMPONENT_TYPE_FLOAT_E5M2_NV" alias="VK_COMPONENT_TYPE_FLOAT8_E5M2_EXT" />
-                <enum bitpos="44" extends="VkPipelineStageFlagBits2" name="VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV" />
+                <enum extends="VkPipelineStageFlagBits2" name="VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV" alias="VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_EXT" />
+                <enum extends="VkCooperativeVectorMatrixLayoutEXT" name="VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_NV" alias="VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_EXT" />
+                <enum extends="VkCooperativeVectorMatrixLayoutEXT" name="VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_NV" alias="VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_EXT" />
+                <enum extends="VkCooperativeVectorMatrixLayoutEXT" name="VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_NV" alias="VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_EXT" />
+                <enum extends="VkCooperativeVectorMatrixLayoutEXT" name="VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL_NV" alias="VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL_EXT" />
                 <type name="VkPhysicalDeviceCooperativeVectorPropertiesNV" />
                 <type name="VkPhysicalDeviceCooperativeVectorFeaturesNV" />
                 <type name="VkCooperativeVectorPropertiesNV" />
@@ -32427,10 +32573,14 @@ endif::VK_KHR_internally_synchronized_queues[]
                 <feature name="dataGraphNeuralAcceleratorStatistics" struct="VkPhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM" />
             </require>
         </extension>
-        <extension name="VK_EXT_extension_678" number="678" author="EXT" contact="Julian Orth @mahkoh" supported="disabled">
+        <extension name="VK_EXT_external_semaphore_drm_syncobj" number="678" type="device" depends="(VK_VERSION_1_2,VK_KHR_timeline_semaphore)" author="EXT" contact="Julian Orth @mahkoh" supported="vulkan" ratified="vulkan">
             <require>
-                <enum value="0" name="VK_EXT_EXTENSION_678_SPEC_VERSION" />
-                <enum value="&quot;VK_EXT_extension_678&quot;" name="VK_EXT_EXTENSION_678_EXTENSION_NAME" />
+                <enum value="1" name="VK_EXT_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_SPEC_VERSION" />
+                <enum value="&quot;VK_EXT_external_semaphore_drm_syncobj&quot;" name="VK_EXT_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_EXTENSION_NAME" />
+                <enum offset="0" extends="VkStructureType" name="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT" />
+                <enum bitpos="8" extends="VkExternalSemaphoreHandleTypeFlagBits" name="VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_DRM_SYNCOBJ_BIT_EXT" />
+                <type name="VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT" />
+                <feature name="externalSemaphoreDrmSyncobj" struct="VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT" />
             </require>
         </extension>
         <extension name="VK_EXT_primitive_restart_index" number="679" type="device" depends="VK_KHR_get_physical_device_properties2,VK_VERSION_1_1" author="EXT" contact="Mike Blumenkrantz @zmike" supported="vulkan" ratified="vulkan" specialuse="glemulation">
@@ -32583,10 +32733,32 @@ endif::VK_KHR_internally_synchronized_queues[]
                 <enum value="&quot;VK_QCOM_extension_699&quot;" name="VK_QCOM_EXTENSION_699_EXTENSION_NAME" />
             </require>
         </extension>
-        <extension name="VK_EXT_extension_700" number="700" author="EXT" contact="Jeff Bolz @jeffbolznv" supported="disabled">
+        <extension name="VK_EXT_cooperative_vector" number="700" type="device" depends="((VK_VERSION_1_1+VK_KHR_vulkan_memory_model),VK_VERSION_1_2)" author="EXT" contact="Jeff Bolz @jeffbolznv" supported="vulkan" ratified="vulkan">
             <require>
-                <enum value="0" name="VK_EXT_EXTENSION_700_SPEC_VERSION" />
-                <enum value="&quot;VK_EXT_extension_700&quot;" name="VK_EXT_EXTENSION_700_EXTENSION_NAME" />
+                <enum value="1" name="VK_EXT_COOPERATIVE_VECTOR_SPEC_VERSION" />
+                <enum value="&quot;VK_EXT_cooperative_vector&quot;" name="VK_EXT_COOPERATIVE_VECTOR_EXTENSION_NAME" />
+                <enum offset="0" extends="VkStructureType" name="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT" />
+                <enum offset="1" extnumber="492" extends="VkStructureType" name="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT" />
+                <enum offset="2" extnumber="492" extends="VkStructureType" name="VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT" />
+                <enum offset="4" extnumber="492" extends="VkStructureType" name="VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT" />
+                <enum offset="0" extnumber="492" extends="VkComponentTypeKHR" name="VK_COMPONENT_TYPE_SINT8_PACKED_EXT" />
+                <enum offset="1" extnumber="492" extends="VkComponentTypeKHR" name="VK_COMPONENT_TYPE_UINT8_PACKED_EXT" />
+                <enum offset="2" extnumber="492" extends="VkComponentTypeKHR" name="VK_COMPONENT_TYPE_FLOAT8_E4M3_EXT" />
+                <enum offset="3" extnumber="492" extends="VkComponentTypeKHR" name="VK_COMPONENT_TYPE_FLOAT8_E5M2_EXT" />
+                <enum bitpos="44" extends="VkPipelineStageFlagBits2" name="VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_EXT" />
+                <type name="VkPhysicalDeviceCooperativeVectorPropertiesEXT" />
+                <type name="VkPhysicalDeviceCooperativeVectorFeaturesEXT" />
+                <type name="VkCooperativeVectorPropertiesEXT" />
+                <type name="VkConvertCooperativeVectorMatrixInfoEXT" />
+                <type name="VkCooperativeVectorMatrixLayoutEXT" />
+                <type name="VkComponentTypeKHR" />
+                <type name="VkDeviceOrHostAddressKHR" />
+                <type name="VkDeviceOrHostAddressConstKHR" />
+                <command name="vkGetPhysicalDeviceCooperativeVectorPropertiesEXT" />
+                <command name="vkConvertCooperativeVectorMatrixEXT" />
+                <command name="vkCmdConvertCooperativeVectorMatrixEXT" />
+                <feature name="cooperativeVector" struct="VkPhysicalDeviceCooperativeVectorFeaturesEXT" />
+                <feature name="cooperativeVectorRobustBufferAccess" struct="VkPhysicalDeviceCooperativeVectorFeaturesEXT" />
             </require>
         </extension>
         <extension name="VK_EXT_extension_701" number="701" author="EXT" contact="Vassili Nikolaev @vasnik1" supported="disabled">
@@ -32620,10 +32792,13 @@ endif::VK_KHR_internally_synchronized_queues[]
                 <enum value="&quot;VK_EXT_extension_705&quot;" name="VK_EXT_EXTENSION_705_EXTENSION_NAME" />
             </require>
         </extension>
-        <extension name="VK_EXT_extension_706" number="706" author="EXT" contact="Pranjal Dubey @prdubey-nv" supported="disabled">
+        <extension name="VK_EXT_shader_early_and_late_fragment_tests" number="706" author="EXT" contact="Pranjal Dubey @prdubey-nv" type="device" depends="VK_KHR_get_physical_device_properties2,VK_VERSION_1_1" supported="vulkan" ratified="vulkan">
             <require>
-                <enum value="0" name="VK_EXT_EXTENSION_706_SPEC_VERSION" />
-                <enum value="&quot;VK_EXT_extension_706&quot;" name="VK_EXT_EXTENSION_706_EXTENSION_NAME" />
+                <enum value="1" name="VK_EXT_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_SPEC_VERSION" />
+                <enum value="&quot;VK_EXT_shader_early_and_late_fragment_tests&quot;" name="VK_EXT_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_EXTENSION_NAME" />
+                <type name="VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT" />
+                <enum offset="0" extends="VkStructureType" name="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT" />
+                <feature name="shaderEarlyAndLateFragmentTests" struct="VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT" />
             </require>
         </extension>
         <extension name="VK_EXT_extension_707" number="707" author="EXT" contact="Ralph Potter @r-potter" supported="disabled">
@@ -32690,16 +32865,45 @@ endif::VK_KHR_internally_synchronized_queues[]
                 <enum bitpos="5" extends="VkVideoCodecOperationFlagBitsKHR" name="VK_VIDEO_CODEC_RESERVED_5_BIT_KHR" />
             </require>
         </extension>
-        <extension name="VK_KHR_extension_715" number="715" author="KHR" contact="Tony Zlatinski @tzlatinski" supported="disabled">
+        <extension name="VK_NV_ycbcr_image_mipmaps" number="715" author="NV" contact="Tony Zlatinski @tzlatinski" type="device" depends="VK_KHR_sampler_ycbcr_conversion,VK_VERSION_1_1" supported="vulkan">
             <require>
-                <enum value="0" name="VK_KHR_EXTENSION_715_SPEC_VERSION" />
-                <enum value="&quot;VK_KHR_extension_715&quot;" name="VK_KHR_EXTENSION_715_EXTENSION_NAME" />
+                <enum value="1" name="VK_NV_YCBCR_IMAGE_MIPMAPS_SPEC_VERSION" />
+                <enum value="&quot;VK_NV_ycbcr_image_mipmaps&quot;" name="VK_NV_YCBCR_IMAGE_MIPMAPS_EXTENSION_NAME" />
+                <enum offset="0" extends="VkStructureType" name="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV" />
+                <enum offset="1" extends="VkStructureType" name="VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV" />
+                <type name="VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV" />
+                <type name="VkYcbcrImageMipmapsImageFormatPropertiesNV" />
+                <feature name="ycbcrImageMipmaps" struct="VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV" />
             </require>
         </extension>
-        <extension name="VK_KHR_extension_716" number="716" author="KHR" contact="Tony Zlatinski @tzlatinski" supported="disabled">
+        <extension name="VK_NV_video_encode_downsampled_pictures" number="716" type="device" depends="VK_KHR_video_encode_queue" author="NV" contact="Tony Zlatinski @tzlatinski" supported="vulkan">
             <require>
-                <enum value="0" name="VK_KHR_EXTENSION_716_SPEC_VERSION" />
-                <enum value="&quot;VK_KHR_extension_716&quot;" name="VK_KHR_EXTENSION_716_EXTENSION_NAME" />
+                <enum value="1" name="VK_NV_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SPEC_VERSION" />
+                <enum value="&quot;VK_NV_video_encode_downsampled_pictures&quot;" name="VK_NV_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_EXTENSION_NAME" />
+                <enum offset="0" extends="VkStructureType" name="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV" />
+                <enum offset="1" extends="VkStructureType" name="VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV" />
+                <enum offset="2" extends="VkStructureType" name="VK_STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV" />
+                <enum offset="3" extends="VkStructureType" name="VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV" />
+                <comment>Offset 4 is reserved for a structure associating application-written downsampled reference pictures with DPB slots</comment>
+                <enum offset="5" extends="VkStructureType" name="VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV" />
+                <enum offset="6" extends="VkStructureType" name="VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV" />
+                <enum bitpos="7" extends="VkVideoSessionCreateFlagBitsKHR" name="VK_VIDEO_SESSION_CREATE_ALLOW_ENCODE_DOWNSAMPLED_PICTURES_BIT_NV" />
+                <type name="VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV" />
+                <type name="VkVideoEncodeDownsampledPicturesCapabilitiesNV" />
+                <type name="VkVideoEncodeDownsampledPicturesCapabilityFlagsNV" />
+                <type name="VkVideoEncodeDownsampledPicturesCapabilityFlagBitsNV" />
+                <type name="VkVideoEncodeDownsampledReferenceSourceFlagsNV" />
+                <type name="VkVideoEncodeDownsampledReferenceSourceFlagBitsNV" />
+                <type name="VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV" />
+                <type name="VkVideoEncodeDownsamplingFilterClassNV" />
+                <type name="VkVideoEncodeDownsampledPicturesInfoNV" />
+                <type name="VkVideoEncodeDownsampleFactorFlagsNV" />
+                <type name="VkVideoEncodeDownsampleFactorFlagBitsNV" />
+                <type name="VkVideoEncodeDownsampledPictureComponentFlagsNV" />
+                <type name="VkVideoEncodeDownsampledPictureComponentFlagBitsNV" />
+                <type name="VkVideoEncodeDownsampledPicturesSessionCreateInfoNV" />
+                <type name="VkVideoEncodeDownsampledPictureImageCreateInfoNV" />
+                <feature name="videoEncodeDownsampledPictures" struct="VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV" />
             </require>
         </extension>
         <extension name="VK_ARM_extension_717" number="717" author="ARM" contact="Jan-Harald Fredriksen @janharaldfredriksen-arm" supported="disabled">
@@ -32708,10 +32912,19 @@ endif::VK_KHR_internally_synchronized_queues[]
                 <enum value="&quot;VK_ARM_extension_717&quot;" name="VK_ARM_EXTENSION_717_EXTENSION_NAME" />
             </require>
         </extension>
-        <extension name="VK_NV_extension_718" number="718" author="NV" contact="Tony Zlatinski @tzlatinski" supported="disabled">
+        <extension name="VK_NV_video_encode_rate_limited_quantization_map" number="718" type="device" depends="VK_KHR_video_encode_quantization_map" author="NV" contact="Tony Zlatinski @tzlatinski" supported="vulkan">
             <require>
-                <enum value="0" name="VK_NV_EXTENSION_718_SPEC_VERSION" />
-                <enum value="&quot;VK_NV_extension_718&quot;" name="VK_NV_EXTENSION_718_EXTENSION_NAME" />
+                <enum value="1" name="VK_NV_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_SPEC_VERSION" />
+                <enum value="&quot;VK_NV_video_encode_rate_limited_quantization_map&quot;" name="VK_NV_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_EXTENSION_NAME" />
+                <enum offset="0" extends="VkStructureType" name="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV" />
+                <enum offset="1" extends="VkStructureType" name="VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV" />
+                <enum offset="2" extends="VkStructureType" name="VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV" />
+                <type name="VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV" />
+                <type name="VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV" />
+                <type name="VkVideoEncodeRateLimitedQuantizationMapInfoNV" />
+                <type name="VkVideoEncodeRateLimitedQuantizationMapFlagsNV" />
+                <type name="VkVideoEncodeRateLimitedQuantizationMapFlagBitsNV" />
+                <feature name="videoEncodeRateLimitedQuantizationMap" struct="VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV" />
             </require>
         </extension>
         <extension name="VK_GOOGLE_hdr_smpte_st_209450_metadata" number="719" author="GOOGLE" contact="Christopher Cameron @ccameron" type="device" depends="(VK_KHR_get_physical_device_properties2,VK_VERSION_1_1)+VK_KHR_get_surface_capabilities2+VK_KHR_swapchain+VK_EXT_hdr_metadata" supported="vulkan">
@@ -32823,6 +33036,30 @@ endif::VK_KHR_internally_synchronized_queues[]
             <require>
                 <enum value="0" name="VK_RENKU_SURFACE_SPEC_VERSION" />
                 <enum value="&quot;VK_RENKU_surface&quot;" name="VK_RENKU_SURFACE_EXTENSION_NAME" />
+            </require>
+        </extension>
+        <extension name="VK_KHR_extension_736" number="736" author="KHR" contact="@prdubey-nv" supported="disabled">
+            <require>
+                <enum value="0" name="VK_KHR_EXTENSION_736_SPEC_VERSION" />
+                <enum value="&quot;VK_KHR_extension_736&quot;" name="VK_KHR_EXTENSION_736_EXTENSION_NAME" />
+            </require>
+        </extension>
+        <extension name="VK_INTEL_extension_737" number="737" author="INTEL" contact="Rafal Jasniak @rjasniak" supported="disabled">
+            <require>
+                <enum value="0" name="VK_INTEL_EXTENSION_737_SPEC_VERSION" />
+                <enum value="&quot;VK_INTEL_extension_737&quot;" name="VK_INTEL_EXTENSION_737_EXTENSION_NAME" />
+            </require>
+        </extension>
+        <extension name="VK_ANDROID_extension_738" number="738" author="ANDROID" contact="Chris Forbes @chrisforbes" supported="disabled">
+            <require>
+                <enum value="0" name="VK_ANDROID_EXTENSION_738_SPEC_VERSION" />
+                <enum value="&quot;VK_ANDROID_extension_738&quot;" name="VK_ANDROID_EXTENSION_738_EXTENSION_NAME" />
+            </require>
+        </extension>
+        <extension name="VK_NV_extension_739" number="739" author="NV" contact="Chris Lentini @clentini" supported="disabled">
+            <require>
+                <enum value="0" name="VK_NV_EXTENSION_739_SPEC_VERSION" />
+                <enum value="&quot;VK_NV_extension_739&quot;" name="VK_NV_EXTENSION_739_EXTENSION_NAME" />
             </require>
         </extension>
     </extensions>
@@ -34791,6 +35028,9 @@ endif::VK_KHR_internally_synchronized_queues[]
         <spirvextension name="SPV_AMD_shader_early_and_late_fragment_tests">
             <enable extension="VK_AMD_shader_early_and_late_fragment_tests" />
         </spirvextension>
+        <spirvextension name="SPV_EXT_shader_early_and_late_fragment_tests">
+            <enable extension="VK_EXT_shader_early_and_late_fragment_tests" />
+        </spirvextension>
         <spirvextension name="SPV_KHR_shader_draw_parameters">
             <enable version="VK_VERSION_1_1" />
             <enable extension="VK_KHR_shader_draw_parameters" />
@@ -35074,6 +35314,9 @@ endif::VK_KHR_internally_synchronized_queues[]
         </spirvextension>
         <spirvextension name="SPV_NV_cooperative_vector">
             <enable extension="VK_NV_cooperative_vector" />
+        </spirvextension>
+        <spirvextension name="SPV_EXT_cooperative_vector">
+            <enable extension="VK_EXT_cooperative_vector" />
         </spirvextension>
         <spirvextension name="SPV_NV_push_constant_bank">
             <enable extension="VK_NV_push_constant_bank" />
@@ -35697,6 +35940,12 @@ endif::VK_KHR_internally_synchronized_queues[]
         <spirvcapability name="CooperativeVectorTrainingNV">
             <enable struct="VkPhysicalDeviceCooperativeVectorFeaturesNV" feature="cooperativeVectorTraining" requires="VK_NV_cooperative_vector" />
         </spirvcapability>
+        <spirvcapability name="CooperativeVectorEXT">
+            <enable struct="VkPhysicalDeviceCooperativeVectorFeaturesEXT" feature="cooperativeVector" requires="VK_EXT_cooperative_vector" />
+        </spirvcapability>
+        <spirvcapability name="CooperativeVectorTrainingEXT">
+            <enable struct="VkPhysicalDeviceCooperativeVectorFeaturesEXT" feature="cooperativeVectorTraining" requires="VK_EXT_cooperative_vector" />
+        </spirvcapability>
         <spirvcapability name="PushConstantBanksNV">
             <enable struct="VkPhysicalDevicePushConstantBankFeaturesNV" feature="pushConstantBank" requires="VK_NV_push_constant_bank" />
         </spirvcapability>
@@ -35780,6 +36029,9 @@ endif::VK_KHR_internally_synchronized_queues[]
         <spirvcapability name="BitcastExtractEXT">
             <enable struct="VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT" feature="shaderFloat4" requires="VK_EXT_shader_ocp_microscaling_types" />
             <enable struct="VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT" feature="shaderFloat6" requires="VK_EXT_shader_ocp_microscaling_types" />
+        </spirvcapability>
+        <spirvcapability name="ShaderEarlyAndLateFragmentTestsEXT">
+            <enable struct="VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT" feature="shaderEarlyAndLateFragmentTests" requires="VK_EXT_shader_early_and_late_fragment_tests" />
         </spirvcapability>
         <spirvcapability name="CooperativeMatrixReductionsEXT">
             <enable struct="VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT" feature="cooperativeMatrixReductions" requires="VK_EXT_cooperative_matrix_maintenance1" />
@@ -35937,7 +36189,7 @@ endif::VK_KHR_internally_synchronized_queues[]
         <syncstage name="VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV">
             <syncsupport queues="VK_QUEUE_OPTICAL_FLOW_BIT_NV" />
         </syncstage>
-        <syncstage name="VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV">
+        <syncstage name="VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_EXT">
             <syncsupport queues="VK_QUEUE_GRAPHICS_BIT,VK_QUEUE_COMPUTE_BIT,VK_QUEUE_TRANSFER_BIT" />
         </syncstage>
         <syncstage name="VK_PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM">
@@ -35983,10 +36235,10 @@ endif::VK_KHR_internally_synchronized_queues[]
             <syncsupport stage="VK_PIPELINE_STAGE_2_EARLY_FRAGMENT_TESTS_BIT,VK_PIPELINE_STAGE_2_LATE_FRAGMENT_TESTS_BIT" />
         </syncaccess>
         <syncaccess name="VK_ACCESS_2_TRANSFER_READ_BIT" alias="VK_ACCESS_TRANSFER_READ_BIT">
-            <syncsupport stage="VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT,VK_PIPELINE_STAGE_2_COPY_BIT,VK_PIPELINE_STAGE_2_RESOLVE_BIT,VK_PIPELINE_STAGE_2_BLIT_BIT,VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_KHR,VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_COPY_BIT_KHR,VK_PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT,VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV" />
+            <syncsupport stage="VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT,VK_PIPELINE_STAGE_2_COPY_BIT,VK_PIPELINE_STAGE_2_RESOLVE_BIT,VK_PIPELINE_STAGE_2_BLIT_BIT,VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_KHR,VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_COPY_BIT_KHR,VK_PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT,VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_EXT" />
         </syncaccess>
         <syncaccess name="VK_ACCESS_2_TRANSFER_WRITE_BIT" alias="VK_ACCESS_TRANSFER_WRITE_BIT">
-            <syncsupport stage="VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT,VK_PIPELINE_STAGE_2_COPY_BIT,VK_PIPELINE_STAGE_2_RESOLVE_BIT,VK_PIPELINE_STAGE_2_BLIT_BIT,VK_PIPELINE_STAGE_2_CLEAR_BIT,VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_KHR,VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_COPY_BIT_KHR,VK_PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT,VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV" />
+            <syncsupport stage="VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT,VK_PIPELINE_STAGE_2_COPY_BIT,VK_PIPELINE_STAGE_2_RESOLVE_BIT,VK_PIPELINE_STAGE_2_BLIT_BIT,VK_PIPELINE_STAGE_2_CLEAR_BIT,VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_KHR,VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_COPY_BIT_KHR,VK_PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT,VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_EXT" />
         </syncaccess>
         <syncaccess name="VK_ACCESS_2_HOST_READ_BIT" alias="VK_ACCESS_HOST_READ_BIT">
             <syncsupport stage="VK_PIPELINE_STAGE_2_HOST_BIT" />
@@ -36179,8 +36431,8 @@ endif::VK_KHR_internally_synchronized_queues[]
         <syncpipeline name="optical flow" depends="VK_NV_optical_flow">
             <syncpipelinestage>VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV</syncpipelinestage>
         </syncpipeline>
-        <syncpipeline name="convert cooperative vector matrix layout" depends="VK_NV_cooperative_vector">
-            <syncpipelinestage>VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV</syncpipelinestage>
+        <syncpipeline name="convert cooperative vector matrix layout" depends="VK_NV_cooperative_vector,VK_EXT_cooperative_vector">
+            <syncpipelinestage>VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_EXT</syncpipelinestage>
         </syncpipeline>
         <syncpipeline name="data_graph" depends="VK_ARM_data_graph">
             <syncpipelinestage>VK_PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM</syncpipelinestage>
@@ -36198,6 +36450,8 @@ endif::VK_KHR_internally_synchronized_queues[]
             <videocapabilities struct="VkVideoEncodeIntraRefreshCapabilitiesKHR" />
             <videocapabilities struct="VkVideoEncodeFeedback2CapabilitiesKHR" />
             <videocapabilities struct="VkVideoEncodeRgbConversionCapabilitiesVALVE" />
+            <videocapabilities struct="VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV" />
+            <videocapabilities struct="VkVideoEncodeDownsampledPicturesCapabilitiesNV" />
             <videoformat name="Encode Input" usage="VK_IMAGE_USAGE_VIDEO_ENCODE_SRC_BIT_KHR" />
             <videoformat name="DPB" usage="VK_IMAGE_USAGE_VIDEO_ENCODE_DPB_BIT_KHR" />
             <videoformat name="Quantization Delta Map" usage="VK_IMAGE_USAGE_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR">

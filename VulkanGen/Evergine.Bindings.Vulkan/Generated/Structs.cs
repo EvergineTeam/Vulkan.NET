@@ -6433,6 +6433,24 @@ namespace Evergine.Bindings.Vulkan
 	}
 
 	[StructLayout(LayoutKind.Sequential)]
+	public unsafe partial struct VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV
+	{
+		public VkStructureType sType;
+		public void* pNext;
+		public VkBool32 ycbcrImageMipmaps;
+	}
+
+	[StructLayout(LayoutKind.Sequential)]
+	public unsafe partial struct VkYcbcrImageMipmapsImageFormatPropertiesNV
+	{
+		public VkStructureType sType;
+		public void* pNext;
+		public VkBool32 multiLevelViews;
+		public VkBool32 multiLevelYcbcrConversion;
+		public VkBool32 preciseLevelDimensions;
+	}
+
+	[StructLayout(LayoutKind.Sequential)]
 	public unsafe partial struct VkImageViewHandleInfoNVX
 	{
 		public VkStructureType sType;
@@ -7997,36 +8015,6 @@ namespace Evergine.Bindings.Vulkan
 		public VkBool32 workgroupMemoryExplicitLayoutScalarBlockLayout;
 		public VkBool32 workgroupMemoryExplicitLayout8BitAccess;
 		public VkBool32 workgroupMemoryExplicitLayout16BitAccess;
-	}
-
-	[StructLayout(LayoutKind.Sequential)]
-	public unsafe partial struct VkPhysicalDevicePortabilitySubsetFeaturesKHR
-	{
-		public VkStructureType sType;
-		public void* pNext;
-		public VkBool32 constantAlphaColorBlendFactors;
-		public VkBool32 events;
-		public VkBool32 imageViewFormatReinterpretation;
-		public VkBool32 imageViewFormatSwizzle;
-		public VkBool32 imageView2DOn3DImage;
-		public VkBool32 multisampleArrayImage;
-		public VkBool32 mutableComparisonSamplers;
-		public VkBool32 pointPolygons;
-		public VkBool32 samplerMipLodBias;
-		public VkBool32 separateStencilMaskRef;
-		public VkBool32 shaderSampleRateInterpolationFunctions;
-		public VkBool32 tessellationIsolines;
-		public VkBool32 tessellationPointMode;
-		public VkBool32 triangleFans;
-		public VkBool32 vertexAttributeAccessBeyondStride;
-	}
-
-	[StructLayout(LayoutKind.Sequential)]
-	public unsafe partial struct VkPhysicalDevicePortabilitySubsetPropertiesKHR
-	{
-		public VkStructureType sType;
-		public void* pNext;
-		public uint minVertexInputBindingStrideAlignment;
 	}
 
 	[StructLayout(LayoutKind.Sequential)]
@@ -9730,6 +9718,30 @@ namespace Evergine.Bindings.Vulkan
 	}
 
 	[StructLayout(LayoutKind.Sequential)]
+	public unsafe partial struct VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV
+	{
+		public VkStructureType sType;
+		public void* pNext;
+		public VkBool32 videoEncodeRateLimitedQuantizationMap;
+	}
+
+	[StructLayout(LayoutKind.Sequential)]
+	public unsafe partial struct VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV
+	{
+		public VkStructureType sType;
+		public void* pNext;
+		public VkVideoEncodeRateLimitedQuantizationMapFlagsNV rateLimitedDeltaFlags;
+	}
+
+	[StructLayout(LayoutKind.Sequential)]
+	public unsafe partial struct VkVideoEncodeRateLimitedQuantizationMapInfoNV
+	{
+		public VkStructureType sType;
+		public void* pNext;
+		public VkBool32 rateLimited;
+	}
+
+	[StructLayout(LayoutKind.Sequential)]
 	public unsafe partial struct VkQueryPoolVideoEncodeFeedbackCreateInfoKHR
 	{
 		public VkStructureType sType;
@@ -10440,6 +10452,66 @@ namespace Evergine.Bindings.Vulkan
 		public VkStructureType sType;
 		public void* pNext;
 		public VkBool32 videoEncodeIntraRefresh;
+	}
+
+	[StructLayout(LayoutKind.Sequential)]
+	public unsafe partial struct VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV
+	{
+		public VkStructureType sType;
+		public void* pNext;
+		public VkBool32 videoEncodeDownsampledPictures;
+	}
+
+	[StructLayout(LayoutKind.Sequential)]
+	public unsafe partial struct VkVideoEncodeDownsampledPicturesCapabilitiesNV
+	{
+		public VkStructureType sType;
+		public void* pNext;
+		public VkVideoEncodeDownsampledPicturesCapabilityFlagsNV flags;
+		public VkVideoEncodeDownsampledReferenceSourceFlagsNV supportedReferenceSources;
+		public VkExtent2D minEncodeInputCodedExtent;
+		public VkVideoEncodeDownsampleFactorFlagsNV supportedDownsampleFactors;
+		public VkVideoEncodeDownsampledPictureComponentFlagsNV requiredComponents;
+		public VkExtent2D downsampledPictureGranularity;
+	}
+
+	[StructLayout(LayoutKind.Sequential)]
+	public unsafe partial struct VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV
+	{
+		public VkStructureType sType;
+		public void* pNext;
+		public VkBool32 prefersDownsampledPictures;
+		public VkVideoEncodeDownsampledReferenceSourceFlagsNV preferredReferenceSource;
+		public VkVideoEncodeDownsampleFactorFlagsNV usedDownsampleFactors;
+	}
+
+	[StructLayout(LayoutKind.Sequential)]
+	public unsafe partial struct VkVideoEncodeDownsampledPicturesInfoNV
+	{
+		public VkStructureType sType;
+		public void* pNext;
+		public VkVideoEncodeDownsampleFactorFlagsNV downsampleFactors;
+		public uint downsampledInputPictureCount;
+		public VkVideoPictureResourceInfoKHR* pDownsampledInputPictures;
+		public VkVideoEncodeDownsamplingFilterClassNV filterClass;
+		public VkVideoEncodeDownsampledReferenceSourceFlagsNV referenceSource;
+		public VkVideoEncodeDownsampledPictureComponentFlagsNV components;
+	}
+
+	[StructLayout(LayoutKind.Sequential)]
+	public unsafe partial struct VkVideoEncodeDownsampledPicturesSessionCreateInfoNV
+	{
+		public VkStructureType sType;
+		public void* pNext;
+		public VkVideoEncodeDownsampleFactorFlagsNV downsampleFactors;
+	}
+
+	[StructLayout(LayoutKind.Sequential)]
+	public unsafe partial struct VkVideoEncodeDownsampledPictureImageCreateInfoNV
+	{
+		public VkStructureType sType;
+		public void* pNext;
+		public VkVideoEncodeDownsampleFactorFlagsNV downsampleFactors;
 	}
 
 	[StructLayout(LayoutKind.Sequential)]
@@ -11698,6 +11770,14 @@ namespace Evergine.Bindings.Vulkan
 	}
 
 	[StructLayout(LayoutKind.Sequential)]
+	public unsafe partial struct VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT
+	{
+		public VkStructureType sType;
+		public void* pNext;
+		public VkBool32 shaderEarlyAndLateFragmentTests;
+	}
+
+	[StructLayout(LayoutKind.Sequential)]
 	public unsafe partial struct VkExternalMemoryAcquireUnmodifiedEXT
 	{
 		public VkStructureType sType;
@@ -12076,6 +12156,31 @@ namespace Evergine.Bindings.Vulkan
 		public void* pNext;
 		public VkBool32 deviceFault;
 		public VkBool32 deviceFaultVendorBinary;
+	}
+
+	[StructLayout(LayoutKind.Sequential)]
+	public unsafe partial struct VkPhysicalDeviceApplicationDriverStateFeaturesNV
+	{
+		public VkStructureType sType;
+		public void* pNext;
+		public VkBool32 applicationDriverState;
+	}
+
+	[StructLayout(LayoutKind.Sequential)]
+	public unsafe partial struct VkPhysicalDeviceApplicationDriverStatePropertiesNV
+	{
+		public VkStructureType sType;
+		public void* pNext;
+		public fixed byte driverStateCompatUUID[(int)VulkanNative.VK_UUID_SIZE];
+	}
+
+	[StructLayout(LayoutKind.Sequential)]
+	public unsafe partial struct VkApplicationDriverStateRestoreInfoNV
+	{
+		public VkStructureType sType;
+		public void* pNext;
+		public UIntPtr restoreDataSize;
+		public void* pRestoreData;
 	}
 
 	[StructLayout(LayoutKind.Sequential)]
@@ -13553,7 +13658,17 @@ namespace Evergine.Bindings.Vulkan
 	}
 
 	[StructLayout(LayoutKind.Sequential)]
-	public unsafe partial struct VkCooperativeVectorPropertiesNV
+	public unsafe partial struct VkPhysicalDeviceCooperativeVectorFeaturesEXT
+	{
+		public VkStructureType sType;
+		public void* pNext;
+		public VkBool32 cooperativeVector;
+		public VkBool32 cooperativeVectorTraining;
+		public VkBool32 cooperativeVectorRobustBufferAccess;
+	}
+
+	[StructLayout(LayoutKind.Sequential)]
+	public unsafe partial struct VkCooperativeVectorPropertiesEXT
 	{
 		public VkStructureType sType;
 		public void* pNext;
@@ -13566,7 +13681,7 @@ namespace Evergine.Bindings.Vulkan
 	}
 
 	[StructLayout(LayoutKind.Sequential)]
-	public unsafe partial struct VkPhysicalDeviceCooperativeVectorPropertiesNV
+	public unsafe partial struct VkPhysicalDeviceCooperativeVectorPropertiesEXT
 	{
 		public VkStructureType sType;
 		public void* pNext;
@@ -13577,7 +13692,7 @@ namespace Evergine.Bindings.Vulkan
 	}
 
 	[StructLayout(LayoutKind.Sequential)]
-	public unsafe partial struct VkConvertCooperativeVectorMatrixInfoNV
+	public unsafe partial struct VkConvertCooperativeVectorMatrixInfoEXT
 	{
 		public VkStructureType sType;
 		public void* pNext;
@@ -13589,9 +13704,9 @@ namespace Evergine.Bindings.Vulkan
 		public VkComponentTypeKHR dstComponentType;
 		public uint numRows;
 		public uint numColumns;
-		public VkCooperativeVectorMatrixLayoutNV srcLayout;
+		public VkCooperativeVectorMatrixLayoutEXT srcLayout;
 		public UIntPtr srcStride;
-		public VkCooperativeVectorMatrixLayoutNV dstLayout;
+		public VkCooperativeVectorMatrixLayoutEXT dstLayout;
 		public UIntPtr dstStride;
 	}
 
@@ -15259,6 +15374,14 @@ namespace Evergine.Bindings.Vulkan
 		public VkStructureType sType;
 		public void* pNext;
 		public VkBool32 cooperativeMatrixArmLayouts;
+	}
+
+	[StructLayout(LayoutKind.Sequential)]
+	public unsafe partial struct VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT
+	{
+		public VkStructureType sType;
+		public void* pNext;
+		public VkBool32 externalSemaphoreDrmSyncobj;
 	}
 
 }
