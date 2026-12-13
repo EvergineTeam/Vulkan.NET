@@ -18,8 +18,12 @@ permissions:
   copilot-requests: write
 strict: true
 model: claude-sonnet-5
-max-turns: 25
-max-ai-credits: 150
+# `max-turns` is the API proxy's hard cap on model calls, not a soft hint. At 25 the
+# 1 November run on ImGui.Net spent every one reading the logs of the two failures in
+# front of it and was cut off before writing a word, having used 59 of its 150
+# credits. A diagnosis that never gets written is the expensive outcome.
+max-turns: 60
+max-ai-credits: 300
 network:
   allowed: [defaults, github]
 tools:
@@ -67,7 +71,7 @@ safe-outputs:
   noop:
     report-as-issue: false
 source: EvergineTeam/Evergine.Bindings@v1
-source-sha: "77234ab795a04dc8cb10f2da9ea6435fc6ee233b"
+source-sha: "e89a42f9dc68b30d786a9a2dc54795b00a912c4f"
 ---
 
 # CI Doctor
