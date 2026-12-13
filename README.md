@@ -1,11 +1,13 @@
 # Vulkan.NET
-This repository contains low-level bindings for Vulkan used in Evergine for .NET 10.
+This repository contains low-level bindings for Vulkan used in Evergine for .NET 11.
 This binding is generated from vk.xml file included in the KhronosRegistry:
 https://github.com/KhronosGroup/Vulkan-Docs/blob/main/xml/vk.xml.
 
 [![CI](https://github.com/EvergineTeam/Vulkan.NET/actions/workflows/CI.yml/badge.svg)](https://github.com/EvergineTeam/Vulkan.NET/actions/workflows/CI.yml)
 [![CD](https://github.com/EvergineTeam/Vulkan.NET/actions/workflows/CD.yml/badge.svg)](https://github.com/EvergineTeam/Vulkan.NET/actions/workflows/CD.yml)
 [![Nuget](https://img.shields.io/nuget/v/Evergine.Bindings.Vulkan?logo=nuget)](https://www.nuget.org/packages/Evergine.Bindings.Vulkan)
+
+> Targets .NET 11 (`net11.0`). On .NET 10, stay on `Evergine.Bindings.Vulkan` 2026.12.1.30, the last version built for it.
 
 ## Features
 
