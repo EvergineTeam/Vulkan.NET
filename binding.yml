@@ -5,7 +5,7 @@ toolbox: 1.0.0
 package:
   id: Evergine.Bindings.Vulkan
   project: VulkanGen/Evergine.Bindings.Vulkan/Evergine.Bindings.Vulkan.csproj
-  target-framework: net10.0
+  target-framework: net11.0
   runtime-identifier: ""
 
 upstream:
