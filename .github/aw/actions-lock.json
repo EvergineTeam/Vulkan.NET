@@ -3,7 +3,7 @@
     "EvergineTeam/Evergine.Bindings/.github/actions/binding-fetch-upstream@v1": {
       "repo": "EvergineTeam/Evergine.Bindings/.github/actions/binding-fetch-upstream",
       "version": "v1",
-      "sha": "e89a42f9dc68b30d786a9a2dc54795b00a912c4f"
+      "sha": "7c3a20034f1ede1d944227a38b11fb9c797ba4ab"
     },
     "actions/setup-dotnet@v5": {
       "repo": "actions/setup-dotnet",
