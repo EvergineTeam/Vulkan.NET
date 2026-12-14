@@ -34,13 +34,12 @@ steps:
   # The agent has to run the generator and build the binding, so the SDK must be
   # present before it starts. Without this the agent reaches the build, finds no
   # `dotnet`, and reports a broken generator that is not broken.
-  # Every binding in the fleet currently targets net10.0; a repository on a
-  # different framework overrides this by editing its installed copy, which
-  # `gh aw update` preserves through its three-way merge.
+  # The fleet targets net11.0. An SDK builds every framework up to its own, so a
+  # binding still on net10.0 builds with this too.
   - name: Set up .NET
     uses: actions/setup-dotnet@v5
     with:
-      dotnet-version: "10.x"
+      dotnet-version: "11.x"
   # Fetching the specification and deciding whether it moved is a byte comparison,
   # not a judgement call. The first pilot run spent 29 bash turns doing it by hand
   # and the audit flagged 93% of its turns as data-gathering. Doing it here costs
@@ -81,7 +80,7 @@ safe-outputs:
   noop:
     report-as-issue: false
 source: EvergineTeam/Evergine.Bindings@v1
-source-sha: "e89a42f9dc68b30d786a9a2dc54795b00a912c4f"
+source-sha: "7c3a20034f1ede1d944227a38b11fb9c797ba4ab"
 ---
 
 # Binding Updater
