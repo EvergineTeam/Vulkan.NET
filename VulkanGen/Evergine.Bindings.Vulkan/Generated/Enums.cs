@@ -3696,6 +3696,7 @@ namespace Evergine.Bindings.Vulkan
 		VK_DRIVER_ID_MOMOTEN = 34,
 		VK_DRIVER_ID_AURORA_BOREALIS = 35,
 		VK_DRIVER_ID_MESA_DORAJI = 36,
+		VK_DRIVER_ID_MESA_ETNAVK = 37,
 	}
 
 	[Flags]
